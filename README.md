@@ -2,10 +2,10 @@
 
 一个零构建、可直接部署到 **GitHub Pages** 的全球足球与篮球赛事聚合网页，包含比赛时间、实时比分、分节/半场得分、积分榜与战绩榜。
 
-## 覆盖联赛
+## 覆盖 16 大热门联赛
 
-- **足球**：英超 (`eng.1`)、西甲 (`esp.1`)、意甲 (`ita.1`)、德甲 (`ger.1`)、法甲 (`fra.1`)、欧冠 (`uefa.champions`)
-- **篮球**：NBA (`nba`)、CBA (`cba`)、NCAA 男篮 (`ncaa`)
+- **足球（11 个）**：英超 (`eng.1`)、西甲 (`esp.1`)、意甲 (`ita.1`)、德甲 (`ger.1`)、法甲 (`fra.1`)、欧冠 (`uefa.champions`)、欧联杯 (`uefa.europa`)、中超 (`chn.1`)、沙特联 (`ksa.1`)、美职联 (`usa.1`)、英冠 (`eng.2`)
+- **篮球（5 个）**：NBA (`nba`)、CBA (`cba`)、欧洲篮球 (`euroleague`)、WNBA (`wnba`)、NCAA 男篮 (`ncaa`)
 
 ## 核心功能
 

@@ -831,14 +831,17 @@ body {
   background: var(--surface-soft);
   padding: 4px;
   border-radius: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .group-tab {
-  flex: 1;
+  flex: 1 0 auto;
+  white-space: nowrap;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: 7px;
   font-size: 0.8rem;
   font-weight: 600;

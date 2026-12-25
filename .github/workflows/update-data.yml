@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   sync-data:
@@ -29,9 +30,11 @@ jobs:
         run: node scripts/fetch-data.mjs
 
       - name: Commit updated data snapshot
+        id: commit
         run: |
           if git diff --quiet data/sports-data.json; then
             echo "No changes to data/sports-data.json"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -39,3 +42,11 @@ jobs:
           git add data/sports-data.json
           git commit -m "chore: sync sports data snapshot"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

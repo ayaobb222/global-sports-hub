@@ -2,7 +2,7 @@
   const { LEAGUES, getTeamDisplayName, getLeagueById } = window.SPORTS_CONFIG;
   const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
   const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
-  const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/3";
+  const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/123";
   const THEME_KEY = "gsh-theme";
 
   const state = {
@@ -471,13 +471,26 @@
     return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
   }
 
+  function getRollingDateParams(daysBack = 1, daysForward = 3) {
+    const out = [];
+    const now = new Date();
+    for (let offset = -daysBack; offset <= daysForward; offset += 1) {
+      const d = new Date(now);
+      d.setDate(now.getDate() + offset);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      out.push(`${y}${m}${day}`);
+    }
+    return out;
+  }
+
   async function fetchLiveForLeagues(dateStr = "") {
     let anySuccess = false;
-    const dateSuffix = dateStr ? `?dates=${toEspnDateParam(dateStr)}` : "";
-    const targets = LEAGUES.filter((l) => l.id !== "ncaa" || state.leagueId === "ncaa" || state.standingsLeagueId === "ncaa");
+    const rollingDates = dateStr ? [toEspnDateParam(dateStr)] : getRollingDateParams(0, 2);
 
     await Promise.allSettled(
-      targets.map(async (league) => {
+      LEAGUES.map(async (league) => {
         if (!state.data.leagues[league.id]) {
           state.data.leagues[league.id] = { matches: [], standings: [] };
         }
@@ -512,27 +525,31 @@
           return;
         }
 
-        const sbUrl = `${ESPN_SITE_BASE}/${league.espnPath}/scoreboard${dateSuffix}`;
+        const sbUrls = [
+          ...(dateStr ? [] : [`${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?limit=100`]),
+          ...rollingDates.map((d) => `${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?dates=${d}&limit=100`)
+        ];
         const stUrl = `${ESPN_STANDINGS_BASE}/${league.espnPath}/standings`;
 
-        const [sbRes, stRes] = await Promise.allSettled([
-          fetchWithTimeout(sbUrl, 5000),
-          dateStr ? Promise.resolve(null) : fetchWithTimeout(stUrl, 5000)
+        const [sbResults, stRes] = await Promise.all([
+          Promise.allSettled(sbUrls.map((u) => fetchWithTimeout(u, 5000))),
+          dateStr ? Promise.resolve({ status: "rejected" }) : fetchWithTimeout(stUrl, 5000).then((value) => ({ status: "fulfilled", value }), (reason) => ({ status: "rejected", reason }))
         ]);
 
-        if (sbRes.status === "fulfilled" && sbRes.value) {
-          const matches = normalizeEspnScoreboard(sbRes.value, league);
-          if (matches.length > 0) {
-            if (dateStr) {
-              const existing = state.data.leagues[league.id].matches || [];
-              const mergedMap = new Map(existing.map((m) => [m.id, m]));
+        const mergedMap = new Map((state.data.leagues[league.id].matches || []).map((m) => [m.id, m]));
+        let gotMatch = false;
+        for (const r of sbResults) {
+          if (r.status === "fulfilled" && r.value) {
+            const matches = normalizeEspnScoreboard(r.value, league);
+            if (matches.length > 0) {
               matches.forEach((m) => mergedMap.set(m.id, m));
-              state.data.leagues[league.id].matches = Array.from(mergedMap.values());
-            } else {
-              state.data.leagues[league.id].matches = matches;
+              gotMatch = true;
             }
-            anySuccess = true;
           }
+        }
+        if (gotMatch) {
+          state.data.leagues[league.id].matches = Array.from(mergedMap.values());
+          anySuccess = true;
         }
 
         if (!dateStr && stRes.status === "fulfilled" && stRes.value) {
@@ -807,10 +824,13 @@
   }
 
   function getRowZoneClass(league, rank, total) {
-    if (league.id === "nba") {
+    if (league.id === "nba" || league.id === "euroleague") {
       if (rank <= 6) return "zone-top";
       if (rank <= 10) return "zone-mid";
       return "";
+    }
+    if (league.id === "wnba") {
+      return rank <= 8 ? "zone-top" : "";
     }
     if (league.id === "cba") {
       if (rank <= 4) return "zone-top";
@@ -820,9 +840,30 @@
     if (league.id === "ncaa") {
       return rank <= 4 ? "zone-top" : "";
     }
-    if (league.id === "uefa.champions") {
+    if (league.id === "uefa.champions" || league.id === "uefa.europa") {
       if (rank <= 8) return "zone-top";
       if (rank <= 24) return "zone-mid";
+      return "";
+    }
+    if (league.id === "chn.1") {
+      if (rank <= 2) return "zone-top";
+      if (total >= 12 && rank > total - 2) return "zone-low";
+      return "";
+    }
+    if (league.id === "ksa.1") {
+      if (rank <= 3) return "zone-top";
+      if (total >= 12 && rank > total - 3) return "zone-low";
+      return "";
+    }
+    if (league.id === "usa.1") {
+      if (rank <= 7) return "zone-top";
+      if (rank <= 9) return "zone-mid";
+      return "";
+    }
+    if (league.id === "eng.2") {
+      if (rank <= 2) return "zone-top";
+      if (rank <= 6) return "zone-mid";
+      if (total >= 18 && rank > total - 3) return "zone-low";
       return "";
     }
     if (league.id === "fra.1") {

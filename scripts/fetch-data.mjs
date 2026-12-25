@@ -7,7 +7,10 @@ const DATA_PATH = path.resolve(__dirname, "..", "data", "sports-data.json");
 
 const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
 const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
-const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/3";
+const TSDB_BASES = [
+  "https://www.thesportsdb.com/api/v1/json/123",
+  "https://www.thesportsdb.com/api/v1/json/3"
+];
 
 const LEAGUES = [
   { id: "eng.1", name: "英超", sport: "soccer", espnPath: "soccer/eng.1" },
@@ -16,8 +19,15 @@ const LEAGUES = [
   { id: "ger.1", name: "德甲", sport: "soccer", espnPath: "soccer/ger.1" },
   { id: "fra.1", name: "法甲", sport: "soccer", espnPath: "soccer/fra.1" },
   { id: "uefa.champions", name: "欧冠", sport: "soccer", espnPath: "soccer/uefa.champions" },
+  { id: "uefa.europa", name: "欧联杯", sport: "soccer", espnPath: "soccer/uefa.europa" },
+  { id: "chn.1", name: "中超", sport: "soccer", espnPath: "soccer/chn.1" },
+  { id: "ksa.1", name: "沙特联", sport: "soccer", espnPath: "soccer/ksa.1" },
+  { id: "usa.1", name: "美职联", sport: "soccer", espnPath: "soccer/usa.1" },
+  { id: "eng.2", name: "英冠", sport: "soccer", espnPath: "soccer/eng.2" },
   { id: "nba", name: "NBA", sport: "basketball", espnPath: "basketball/nba" },
   { id: "cba", name: "CBA", sport: "basketball", provider: "thesportsdb", tsdbLeagueId: "4442" },
+  { id: "euroleague", name: "欧洲篮球", sport: "basketball", provider: "thesportsdb", tsdbLeagueId: "4546" },
+  { id: "wnba", name: "WNBA", sport: "basketball", espnPath: "basketball/wnba" },
   { id: "ncaa", name: "NCAA男篮", sport: "basketball", espnPath: "basketball/mens-college-basketball" }
 ];
 
@@ -28,13 +38,15 @@ function formatCompactDate(d) {
   return `${y}${m}${day}`;
 }
 
-function getDateWindowParam() {
+function getSingleDateParams(daysBack = 3, daysForward = 6) {
+  const out = [];
   const now = new Date();
-  const start = new Date(now);
-  start.setUTCDate(now.getUTCDate() - 1);
-  const end = new Date(now);
-  end.setUTCDate(now.getUTCDate() + 2);
-  return `${formatCompactDate(start)}-${formatCompactDate(end)}`;
+  for (let offset = -daysBack; offset <= daysForward; offset += 1) {
+    const d = new Date(now);
+    d.setUTCDate(now.getUTCDate() + offset);
+    out.push(formatCompactDate(d));
+  }
+  return out;
 }
 
 async function fetchJson(url, timeoutMs = 12000) {
@@ -43,13 +55,25 @@ async function fetchJson(url, timeoutMs = 12000) {
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { "User-Agent": "GlobalSportsHubBot/1.0" }
+      headers: { "User-Agent": "GlobalSportsHubBot/1.1" }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return await res.json();
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchTsdbJson(suffix) {
+  let lastErr;
+  for (const base of TSDB_BASES) {
+    try {
+      return await fetchJson(`${base}/${suffix}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("TheSportsDB fetch failed");
 }
 
 function translateStatusText(status, rawText, sport) {
@@ -331,6 +355,33 @@ function normalizeTsdbStandings(rawTable, league) {
   return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
 }
 
+async function fetchEspnMultiDay(league, dateList) {
+  const urls = [
+    `${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?limit=100`,
+    ...dateList.map((d) => `${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?dates=${d}&limit=100`)
+  ];
+  const merged = new Map();
+  let successCalls = 0;
+
+  for (let i = 0; i < urls.length; i += 4) {
+    const batch = urls.slice(i, i + 4);
+    const results = await Promise.allSettled(batch.map((u) => fetchJson(u)));
+    for (const r of results) {
+      if (r.status === "fulfilled" && r.value) {
+        successCalls += 1;
+        for (const m of normalizeScoreboard(r.value, league)) {
+          merged.set(m.id, m);
+        }
+      }
+    }
+  }
+
+  const matches = Array.from(merged.values()).sort(
+    (a, b) => (new Date(a.startTime).getTime() || 0) - (new Date(b.startTime).getTime() || 0)
+  );
+  return { matches, successCalls };
+}
+
 async function main() {
   let existing = { updatedAt: new Date().toISOString(), source: "snapshot", leagues: {} };
   try {
@@ -340,7 +391,7 @@ async function main() {
     // ignore missing existing file
   }
 
-  const dateWindow = getDateWindowParam();
+  const dateList = getSingleDateParams(3, 6);
   const next = {
     updatedAt: new Date().toISOString(),
     source: "live",
@@ -359,8 +410,8 @@ async function main() {
     if (league.provider === "thesportsdb" && league.tsdbLeagueId) {
       try {
         const [nextRaw, pastRaw] = await Promise.allSettled([
-          fetchJson(`${TSDB_BASE}/eventsnextleague.php?id=${league.tsdbLeagueId}`),
-          fetchJson(`${TSDB_BASE}/eventspastleague.php?id=${league.tsdbLeagueId}`)
+          fetchTsdbJson(`eventsnextleague.php?id=${league.tsdbLeagueId}`),
+          fetchTsdbJson(`eventspastleague.php?id=${league.tsdbLeagueId}`)
         ]);
         const combined = [
           ...(nextRaw.status === "fulfilled" && Array.isArray(nextRaw.value?.events) ? nextRaw.value.events : []),
@@ -377,7 +428,7 @@ async function main() {
       }
 
       try {
-        const stRaw = await fetchJson(`${TSDB_BASE}/lookuptable.php?l=${league.tsdbLeagueId}`);
+        const stRaw = await fetchTsdbJson(`lookuptable.php?l=${league.tsdbLeagueId}`);
         const standings = normalizeTsdbStandings(stRaw?.table, league);
         if (standings.length > 0) {
           nextBucket.standings = standings;
@@ -393,15 +444,14 @@ async function main() {
     }
 
     try {
-      const sbRaw = await fetchJson(`${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?dates=${dateWindow}`);
-      const matches = normalizeScoreboard(sbRaw, league);
+      const { matches, successCalls } = await fetchEspnMultiDay(league, dateList);
       if (matches.length > 0) {
         nextBucket.matches = matches;
         okCount += 1;
       }
-      console.log(`[scoreboard] ${league.id}: ${matches.length} matches`);
+      console.log(`[espn scoreboard] ${league.id}: ${matches.length} matches (${successCalls}/${dateList.length + 1} calls ok)`);
     } catch (err) {
-      console.warn(`[scoreboard] ${league.id} failed:`, err.message);
+      console.warn(`[espn scoreboard] ${league.id} failed:`, err.message);
     }
 
     try {
@@ -411,9 +461,9 @@ async function main() {
         nextBucket.standings = standings;
         okCount += 1;
       }
-      console.log(`[standings] ${league.id}: ${standings.length} groups`);
+      console.log(`[espn standings] ${league.id}: ${standings.length} groups`);
     } catch (err) {
-      console.warn(`[standings] ${league.id} failed:`, err.message);
+      console.warn(`[espn standings] ${league.id} failed:`, err.message);
     }
 
     next.leagues[league.id] = nextBucket;

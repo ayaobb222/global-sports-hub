@@ -61,6 +61,56 @@
       zoneNote: "前8直通16强 · 9-24名附加赛"
     },
     {
+      id: "uefa.europa",
+      name: "欧联杯",
+      fullName: "欧足联欧洲联赛",
+      sport: "soccer",
+      espnPath: "soccer/uefa.europa",
+      accent: "#f97316",
+      short: "欧联",
+      zoneNote: "前8直通16强 · 9-24名附加赛"
+    },
+    {
+      id: "chn.1",
+      name: "中超",
+      fullName: "中国足球超级联赛",
+      sport: "soccer",
+      espnPath: "soccer/chn.1",
+      accent: "#dc2626",
+      short: "中超",
+      zoneNote: "前2亚冠精英 · 后2降级"
+    },
+    {
+      id: "ksa.1",
+      name: "沙特联",
+      fullName: "沙特职业足球联赛",
+      sport: "soccer",
+      espnPath: "soccer/ksa.1",
+      accent: "#059669",
+      short: "沙特联",
+      zoneNote: "前3亚冠精英 · 后3降级"
+    },
+    {
+      id: "usa.1",
+      name: "美职联",
+      fullName: "美国职业足球大联盟",
+      sport: "soccer",
+      espnPath: "soccer/usa.1",
+      accent: "#2563eb",
+      short: "MLS",
+      zoneNote: "东西部前7直通季后赛 · 8-9名外卡"
+    },
+    {
+      id: "eng.2",
+      name: "英冠",
+      fullName: "英格兰足球冠军联赛",
+      sport: "soccer",
+      espnPath: "soccer/eng.2",
+      accent: "#8b5cf6",
+      short: "英冠",
+      zoneNote: "前2直通英超 · 3-6名升级附加赛 · 后3降级"
+    },
+    {
       id: "nba",
       name: "NBA",
       fullName: "美国职业篮球联赛",
@@ -81,6 +131,28 @@
       accent: "#dc2626",
       short: "CBA",
       zoneNote: "前4直通八强 · 5-12名季后赛附加赛"
+    },
+    {
+      id: "euroleague",
+      name: "欧洲篮球",
+      fullName: "欧洲篮球联赛 (EuroLeague)",
+      sport: "basketball",
+      provider: "thesportsdb",
+      tsdbLeagueId: "4546",
+      espnPath: "",
+      accent: "#0284c7",
+      short: "欧篮",
+      zoneNote: "前6直通季后赛 · 7-10名附加赛"
+    },
+    {
+      id: "wnba",
+      name: "WNBA",
+      fullName: "美国女子职业篮球联赛",
+      sport: "basketball",
+      espnPath: "basketball/wnba",
+      accent: "#fb923c",
+      short: "WNBA",
+      zoneNote: "前8晋级季后赛"
     },
     {
       id: "ncaa",
@@ -341,7 +413,87 @@
     "Club Brugge": "布鲁日",
     "Red Bull Salzburg": "萨尔茨堡红牛",
     "Shakhtar Donetsk": "顿涅茨克矿工",
-    "Dinamo Zagreb": "萨格勒布迪纳摩"
+    "Dinamo Zagreb": "萨格勒布迪纳摩",
+
+    // Chinese Super League (chn.1)
+    "Shanghai Port": "上海海港",
+    "Shanghai Shenhua": "上海申花",
+    "Chengdu Rongcheng": "成都蓉城",
+    "Beijing Guoan": "北京国安",
+    "Shandong Taishan": "山东泰山",
+    "Tianjin Jinmen Tiger": "天津津门虎",
+    "Zhejiang Professional": "浙江队",
+    "Zhejiang FC": "浙江队",
+    "Henan FC": "河南队",
+    "Henan": "河南队",
+    "Changchun Yatai": "长春亚泰",
+    "Qingdao West Coast": "青岛西海岸",
+    "Wuhan Three Towns": "武汉三镇",
+    "Qingdao Hainiu": "青岛海牛",
+    "Shenzhen Peng City": "深圳新鹏城",
+    "Yunnan Yukun": "云南玉昆",
+    "Dalian Yingbo": "大连英博",
+    "Meizhou Hakka": "梅州客家",
+
+    // Saudi Pro League (ksa.1)
+    "Al Hilal": "利雅得新月",
+    "Al Ittihad": "吉达联合",
+    "Al Nassr": "利雅得胜利",
+    "Al Ahli": "吉达国民",
+    "Al Ahli Saudi": "吉达国民",
+    "Al Qadsiah": "达曼胡拜尔库迪西亚",
+    "Al Shabab": "利雅得青年",
+    "Al Ettifaq": "达曼协作",
+    "Al Taawoun": "布赖代合作",
+
+    // MLS (usa.1)
+    "Inter Miami CF": "迈阿密国际",
+    "LA Galaxy": "洛杉矶银河",
+    "LAFC": "洛杉矶FC",
+    "Los Angeles FC": "洛杉矶FC",
+    "Columbus Crew": "哥伦布机员",
+    "FC Cincinnati": "辛辛那提",
+    "Seattle Sounders FC": "西雅图海湾人",
+    "New York Red Bulls": "纽约红牛",
+    "New York City FC": "纽约城",
+    "Orlando City SC": "奥兰多城",
+    "Atlanta United FC": "亚特兰大联",
+
+    // EFL Championship (eng.2)
+    "Leeds United": "利兹联",
+    "Sheffield United": "谢菲尔德联",
+    "Burnley": "伯恩利",
+    "Sunderland": "桑德兰",
+    "Middlesbrough": "米德尔斯堡",
+    "West Bromwich Albion": "西布朗",
+    "Blackburn Rovers": "布莱克本",
+    "Watford": "沃特福德",
+    "Norwich City": "诺维奇",
+    "Coventry City": "考文垂",
+
+    // EuroLeague Basketball
+    "Real Madrid Baloncesto": "皇马男篮",
+    "FC Barcelona Basquet": "巴萨男篮",
+    "Olympiacos": "奥林匹亚科斯",
+    "Panathinaikos": "帕纳辛奈科斯",
+    "Fenerbahce Beko": "费内巴切",
+    "Anadolu Efes": "艾菲斯",
+    "Monaco Basket": "摩纳哥男篮",
+    "Paris Basketball": "巴黎男篮",
+    "Bayern Munich Basketball": "拜仁男篮",
+    "Partizan": "贝尔格莱德游击队",
+    "Crvena Zvezda": "贝尔格莱德红星",
+    "Maccabi Tel Aviv": "特拉维夫马卡比",
+
+    // WNBA
+    "New York Liberty": "纽约自由人",
+    "Minnesota Lynx": "明尼苏达山猫",
+    "Las Vegas Aces": "拉斯维加斯王牌",
+    "Connecticut Sun": "康涅狄格太阳",
+    "Seattle Storm": "西雅图风暴",
+    "Indiana Fever": "印第安纳狂热",
+    "Phoenix Mercury": "菲尼克斯水星",
+    "Atlanta Dream": "亚特兰大梦想"
   };
 
   function getTeamDisplayName(englishName) {
