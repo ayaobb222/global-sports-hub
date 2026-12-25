@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:03:26.013Z",
+  "updatedAt": "2026-12-25T19:25:58.449Z",
   "source": "live",
   "leagues": {
     "eng.1": {
@@ -17379,6 +17379,15 @@
             },
             {
               "rank": 7,
+              "player": "Marial Shayok",
+              "position": "G",
+              "team": "Jiangsu Dragons",
+              "games": 1,
+              "value": "27.0",
+              "avatar": ""
+            },
+            {
+              "rank": 8,
               "player": "Brandon Goodwin",
               "position": "G",
               "team": "Shanghai Sharks",
@@ -17387,7 +17396,7 @@
               "avatar": ""
             },
             {
-              "rank": 8,
+              "rank": 9,
               "player": "Lanqin Wang",
               "position": "G",
               "team": "Shandong Golden Stars",
@@ -17396,19 +17405,10 @@
               "avatar": ""
             },
             {
-              "rank": 9,
+              "rank": 10,
               "player": "Quinndary Weatherspoon",
               "position": "G",
               "team": "Qingdao Eagles",
-              "games": 1,
-              "value": "25.0",
-              "avatar": ""
-            },
-            {
-              "rank": 10,
-              "player": "Marial Shayok",
-              "position": "G",
-              "team": "Jiangsu Dragons",
               "games": 1,
               "value": "25.0",
               "avatar": ""
@@ -21413,17 +21413,17 @@
           "leagueId": "vtb",
           "sport": "basketball",
           "startTime": "2026-12-25T22:30:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "final",
+          "statusText": "已完赛",
           "venue": "",
           "home": {
             "id": "18239",
             "name": "Parma",
             "abbr": "PAR",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/18239",
-            "score": "-",
+            "score": "89",
             "record": "",
-            "winner": false,
+            "winner": true,
             "linescores": []
           },
           "away": {
@@ -21431,7 +21431,7 @@
             "name": "MBA Moscow",
             "abbr": "MBA",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/18894",
-            "score": "-",
+            "score": "83",
             "record": "",
             "winner": false,
             "linescores": []
@@ -21565,12 +21565,12 @@
               "name": "Parma",
               "abbr": "PAR",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/18239",
-              "wins": 6,
+              "wins": 7,
               "losses": 7,
-              "pct": ".462",
-              "gb": "7.5",
-              "streak": "L1",
-              "diff": "-16"
+              "pct": ".500",
+              "gb": "7.0",
+              "streak": "W1",
+              "diff": "-10"
             },
             {
               "rank": 7,
@@ -21578,11 +21578,11 @@
               "abbr": "MBA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/18894",
               "wins": 6,
-              "losses": 8,
-              "pct": ".429",
-              "gb": "8.0",
-              "streak": "W1",
-              "diff": "-23"
+              "losses": 9,
+              "pct": ".400",
+              "gb": "8.5",
+              "streak": "L1",
+              "diff": "-29"
             },
             {
               "rank": 8,
