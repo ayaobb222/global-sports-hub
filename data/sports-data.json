@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:34:36.133231Z",
+  "updatedAt": "2026-12-25T13:35:04.687Z",
   "source": "live",
   "leagues": {
     "eng.1": {
@@ -9459,339 +9459,61 @@
     "cba": {
       "matches": [
         {
-          "id": "cba-2026122501",
+          "id": "cba-2606864",
           "leagueId": "cba",
           "sport": "basketball",
-          "startTime": "2026-12-25T11:35:00Z",
-          "status": "live",
-          "statusText": "第4节 06:15",
-          "venue": "辽宁体育馆",
+          "startTime": "2026-12-26T11:35:00Z",
+          "status": "upcoming",
+          "statusText": "未开始",
+          "venue": "Shougang Basketball Center",
           "home": {
-            "id": "cba-lnl",
-            "name": "Liaoning Flying Leopards",
-            "abbr": "LNL",
-            "logo": "",
-            "score": "88",
-            "record": "16-6",
-            "winner": false,
-            "linescores": [
-              27,
-              29,
-              32
-            ]
-          },
-          "away": {
-            "id": "cba-gdt",
-            "name": "Guangdong Southern Tigers",
-            "abbr": "GDT",
-            "logo": "",
-            "score": "84",
-            "record": "13-9",
-            "winner": false,
-            "linescores": [
-              24,
-              28,
-              32
-            ]
-          }
-        },
-        {
-          "id": "cba-2026122502",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-25T11:35:00Z",
-          "status": "live",
-          "statusText": "第3节 02:41",
-          "venue": "首都体育馆",
-          "home": {
-            "id": "cba-bjd",
+            "id": "135435",
             "name": "Beijing Ducks",
-            "abbr": "BJD",
-            "logo": "",
-            "score": "74",
-            "record": "16-6",
-            "winner": false,
-            "linescores": [
-              26,
-              25,
-              23
-            ]
-          },
-          "away": {
-            "id": "cba-shs",
-            "name": "Shanghai Sharks",
-            "abbr": "SHS",
-            "logo": "",
-            "score": "71",
-            "record": "11-10",
-            "winner": false,
-            "linescores": [
-              22,
-              27,
-              22
-            ]
-          }
-        },
-        {
-          "id": "cba-2026122601",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-26T11:35:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "黄龙体育中心体育馆",
-          "home": {
-            "id": "cba-zjl",
-            "name": "Zhejiang Lions",
-            "abbr": "ZJL",
-            "logo": "",
+            "abbr": "BD",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/6y9pc61520164924.png",
             "score": "-",
-            "record": "19-3",
+            "record": "",
             "winner": false,
             "linescores": []
           },
           "away": {
-            "id": "cba-zjb",
-            "name": "Zhejiang Golden Bulls",
-            "abbr": "ZJB",
-            "logo": "",
+            "id": "135440",
+            "name": "Guangdong Southern Tigers",
+            "abbr": "GST",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/he2jgc1524997963.png",
             "score": "-",
-            "record": "14-8",
+            "record": "",
             "winner": false,
             "linescores": []
           }
         },
         {
-          "id": "cba-2026122602",
+          "id": "cba-2606863",
           "leagueId": "cba",
           "sport": "basketball",
-          "startTime": "2026-12-26T12:00:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "乌鲁木齐奥体中心",
+          "startTime": "2026-12-25T12:00:00Z",
+          "status": "live",
+          "statusText": "Q4",
+          "venue": "Hongshan Arena",
           "home": {
-            "id": "cba-xjt",
+            "id": "135451",
             "name": "Xinjiang Flying Tigers",
-            "abbr": "XJT",
-            "logo": "",
-            "score": "-",
-            "record": "17-5",
+            "abbr": "XFT",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/ssdo621792781929.png",
+            "score": "59",
+            "record": "",
             "winner": false,
             "linescores": []
           },
           "away": {
-            "id": "cba-sxl",
-            "name": "Shanxi Loongs",
-            "abbr": "SXL",
-            "logo": "",
-            "score": "-",
-            "record": "17-5",
+            "id": "135439",
+            "name": "Fujian Sturgeons",
+            "abbr": "FS",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/7tkxso1792781848.png",
+            "score": "71",
+            "record": "",
             "winner": false,
             "linescores": []
-          }
-        },
-        {
-          "id": "cba-2026122603",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-26T11:35:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "青岛国信体育馆",
-          "home": {
-            "id": "cba-qde",
-            "name": "Qingdao Eagles",
-            "abbr": "QDE",
-            "logo": "",
-            "score": "-",
-            "record": "14-8",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "cba-sdh",
-            "name": "Shandong Heroes",
-            "abbr": "SDH",
-            "logo": "",
-            "score": "-",
-            "record": "15-7",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "cba-2026122701",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-27T11:35:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "国家体育馆",
-          "home": {
-            "id": "cba-brf",
-            "name": "Beijing Royal Fighters",
-            "abbr": "BRF",
-            "logo": "",
-            "score": "-",
-            "record": "12-10",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "cba-szl",
-            "name": "Shenzhen Leopards",
-            "abbr": "SZL",
-            "logo": "",
-            "score": "-",
-            "record": "9-13",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "cba-2026122702",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-27T11:35:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "五台山体育馆",
-          "home": {
-            "id": "cba-njmk",
-            "name": "Nanjing Monkey Kings",
-            "abbr": "NJMK",
-            "logo": "",
-            "score": "-",
-            "record": "11-11",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "cba-gzll",
-            "name": "Guangzhou Loong Lions",
-            "abbr": "GZLL",
-            "logo": "",
-            "score": "-",
-            "record": "8-14",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "cba-2026122401",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-24T11:35:00Z",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "上海体育馆",
-          "home": {
-            "id": "cba-shs",
-            "name": "Shanghai Sharks",
-            "abbr": "SHS",
-            "logo": "",
-            "score": "114",
-            "record": "11-10",
-            "winner": true,
-            "linescores": [
-              29,
-              27,
-              30,
-              28
-            ]
-          },
-          "away": {
-            "id": "cba-zjb",
-            "name": "Zhejiang Golden Bulls",
-            "abbr": "ZJB",
-            "logo": "",
-            "score": "106",
-            "record": "14-8",
-            "winner": false,
-            "linescores": [
-              25,
-              28,
-              26,
-              27
-            ]
-          }
-        },
-        {
-          "id": "cba-2026122402",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-24T11:35:00Z",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "山东高速篮球馆",
-          "home": {
-            "id": "cba-sdh",
-            "name": "Shandong Heroes",
-            "abbr": "SDH",
-            "logo": "",
-            "score": "103",
-            "record": "15-7",
-            "winner": true,
-            "linescores": [
-              26,
-              24,
-              28,
-              25
-            ]
-          },
-          "away": {
-            "id": "cba-qde",
-            "name": "Qingdao Eagles",
-            "abbr": "QDE",
-            "logo": "",
-            "score": "98",
-            "record": "14-8",
-            "winner": false,
-            "linescores": [
-              22,
-              27,
-              25,
-              24
-            ]
-          }
-        },
-        {
-          "id": "cba-2026122301",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-23T11:35:00Z",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "长春五环体育馆",
-          "home": {
-            "id": "cba-jnt",
-            "name": "Jilin Northeast Tigers",
-            "abbr": "JNT",
-            "logo": "",
-            "score": "101",
-            "record": "10-12",
-            "winner": true,
-            "linescores": [
-              24,
-              28,
-              25,
-              24
-            ]
-          },
-          "away": {
-            "id": "cba-tjp",
-            "name": "Tianjin Pioneers",
-            "abbr": "TJP",
-            "logo": "",
-            "score": "95",
-            "record": "7-15",
-            "winner": false,
-            "linescores": [
-              23,
-              25,
-              24,
-              23
-            ]
           }
         }
       ],
@@ -10046,197 +9768,61 @@
     "euroleague": {
       "matches": [
         {
-          "id": "el-2026122501",
+          "id": "euroleague-2565636",
           "leagueId": "euroleague",
           "sport": "basketball",
-          "startTime": "2026-12-25T19:45:00Z",
+          "startTime": "2026-12-29T17:45:00Z",
           "status": "upcoming",
           "statusText": "未开始",
-          "venue": "WiZink Center",
+          "venue": "Ülker Sports Arena",
           "home": {
-            "id": "el-rma",
-            "name": "Real Madrid Baloncesto",
-            "abbr": "RMB",
-            "logo": "",
+            "id": "136071",
+            "name": "Fenerbahçe Basketbol",
+            "abbr": "FB",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/u6j0qb1758794065.png",
             "score": "-",
-            "record": "11-6",
+            "record": "",
             "winner": false,
             "linescores": []
           },
           "away": {
-            "id": "el-fcb",
-            "name": "FC Barcelona Basquet",
-            "abbr": "FCB",
-            "logo": "",
+            "id": "135636",
+            "name": "Panathinaikos BC",
+            "abbr": "PB",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/7cdjwz1767366987.png",
             "score": "-",
-            "record": "10-7",
+            "record": "",
             "winner": false,
             "linescores": []
           }
         },
         {
-          "id": "el-2026122502",
+          "id": "euroleague-2565635",
           "leagueId": "euroleague",
           "sport": "basketball",
-          "startTime": "2026-12-25T19:00:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "Peace and Friendship Stadium",
+          "startTime": "2026-12-23T19:30:00Z",
+          "status": "final",
+          "statusText": "已完赛",
+          "venue": "Forum di Milano",
           "home": {
-            "id": "el-oly",
-            "name": "Olympiacos",
-            "abbr": "OLY",
-            "logo": "",
-            "score": "-",
-            "record": "12-5",
-            "winner": false,
+            "id": "135383",
+            "name": "Olimpia Milano",
+            "abbr": "OM",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/le4rk71792763276.png",
+            "score": "103",
+            "record": "",
+            "winner": true,
             "linescores": []
           },
           "away": {
-            "id": "el-pao",
-            "name": "Panathinaikos",
-            "abbr": "PAO",
-            "logo": "",
-            "score": "-",
-            "record": "11-6",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "el-2026122601",
-          "leagueId": "euroleague",
-          "sport": "basketball",
-          "startTime": "2026-12-26T17:45:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "Ulker Sports Arena",
-          "home": {
-            "id": "el-fen",
-            "name": "Fenerbahce Beko",
-            "abbr": "FEN",
-            "logo": "",
-            "score": "-",
-            "record": "11-6",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "el-efe",
-            "name": "Anadolu Efes",
-            "abbr": "EFE",
-            "logo": "",
-            "score": "-",
-            "record": "9-8",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "el-2026122602",
-          "leagueId": "euroleague",
-          "sport": "basketball",
-          "startTime": "2026-12-26T18:00:00Z",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "Salle Gaston Medecin",
-          "home": {
-            "id": "el-mon",
-            "name": "Monaco Basket",
-            "abbr": "ASM",
-            "logo": "",
-            "score": "-",
-            "record": "12-5",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "el-par",
+            "id": "141489",
             "name": "Paris Basketball",
-            "abbr": "PBB",
-            "logo": "",
-            "score": "-",
-            "record": "11-6",
+            "abbr": "PB",
+            "logo": "https://r2.thesportsdb.com/images/media/team/badge/9q0d6x1726681476.png",
+            "score": "94",
+            "record": "",
             "winner": false,
             "linescores": []
-          }
-        },
-        {
-          "id": "el-2026122401",
-          "leagueId": "euroleague",
-          "sport": "basketball",
-          "startTime": "2026-12-24T19:30:00Z",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "SAP Garden",
-          "home": {
-            "id": "el-bay",
-            "name": "Bayern Munich Basketball",
-            "abbr": "FCB",
-            "logo": "",
-            "score": "92",
-            "record": "10-7",
-            "winner": true,
-            "linescores": [
-              23,
-              21,
-              25,
-              23
-            ]
-          },
-          "away": {
-            "id": "el-czv",
-            "name": "Crvena Zvezda",
-            "abbr": "CZV",
-            "logo": "",
-            "score": "86",
-            "record": "9-8",
-            "winner": false,
-            "linescores": [
-              20,
-              24,
-              22,
-              20
-            ]
-          }
-        },
-        {
-          "id": "el-2026122402",
-          "leagueId": "euroleague",
-          "sport": "basketball",
-          "startTime": "2026-12-24T19:30:00Z",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "Stark Arena",
-          "home": {
-            "id": "el-ptz",
-            "name": "Partizan",
-            "abbr": "PTZ",
-            "logo": "",
-            "score": "84",
-            "record": "8-9",
-            "winner": true,
-            "linescores": [
-              21,
-              20,
-              23,
-              20
-            ]
-          },
-          "away": {
-            "id": "el-mta",
-            "name": "Maccabi Tel Aviv",
-            "abbr": "MTA",
-            "logo": "",
-            "score": "79",
-            "record": "5-12",
-            "winner": false,
-            "linescores": [
-              19,
-              22,
-              18,
-              20
-            ]
           }
         }
       ],
