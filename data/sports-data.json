@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:39:43.500673Z",
+  "updatedAt": "2026-12-25T13:39:56.988Z",
   "source": "live",
   "leagues": {
     "eng.1": {
@@ -9870,7 +9870,7 @@
           "sport": "basketball",
           "startTime": "2026-12-25T20:00:00+08:00",
           "status": "live",
-          "statusText": "第4节 04:30",
+          "statusText": "第4节 04:04",
           "venue": "",
           "home": {
             "id": "17568",
@@ -9899,14 +9899,14 @@
           "sport": "basketball",
           "startTime": "2026-12-25T20:00:00+08:00",
           "status": "live",
-          "statusText": "第4节 09:27",
+          "statusText": "第4节 08:52",
           "venue": "",
           "home": {
             "id": "17572",
             "name": "Liaoning Flying Leopards",
             "abbr": "LIA",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17572",
-            "score": "86",
+            "score": "88",
             "record": "",
             "winner": false,
             "linescores": []
@@ -9928,7 +9928,7 @@
           "sport": "basketball",
           "startTime": "2026-12-25T20:35:00+08:00",
           "status": "live",
-          "statusText": "第4节 00:25",
+          "statusText": "第4节 00:01",
           "venue": "",
           "home": {
             "id": "72120",
@@ -10701,11 +10701,11 @@
               "abbr": "LIA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17572",
               "wins": 10,
-              "losses": 8,
+              "losses": 7,
               "pct": ".556",
-              "gb": "6.5",
+              "gb": "6.0",
               "streak": "L1",
-              "diff": "+57"
+              "diff": "+59"
             },
             {
               "rank": 8,
@@ -10805,18 +10805,6 @@
             },
             {
               "rank": 16,
-              "name": "Tianjin Gold Lions",
-              "abbr": "TIA",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17570",
-              "wins": 6,
-              "losses": 12,
-              "pct": ".333",
-              "gb": "10.5",
-              "streak": "W1",
-              "diff": "-57"
-            },
-            {
-              "rank": 17,
               "name": "Jiangsu Dragons",
               "abbr": "JIA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17565",
@@ -10826,6 +10814,18 @@
               "gb": "10.0",
               "streak": "L3",
               "diff": "-65"
+            },
+            {
+              "rank": 17,
+              "name": "Tianjin Gold Lions",
+              "abbr": "TIA",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17570",
+              "wins": 5,
+              "losses": 12,
+              "pct": ".278",
+              "gb": "11.0",
+              "streak": "L4",
+              "diff": "-59"
             },
             {
               "rank": 18,
