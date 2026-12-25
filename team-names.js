@@ -210,10 +210,70 @@
     return LEAGUES.find((l) => l.id === id) || LEAGUES[0];
   }
 
+  const BROADCAST_PLATFORMS = {
+    "CCTV5": { label: "CCTV5", url: "https://tv.cctv.com/live/cctv5/", cls: "bc-cctv" },
+    "CCTV5+": { label: "CCTV5+", url: "https://tv.cctv.com/live/cctv5plus/", cls: "bc-cctv" },
+    "央视频": { label: "央视频", url: "https://www.yangshipin.cn/", cls: "bc-cctv" },
+    "咪咕视频": { label: "咪咕视频", url: "https://www.miguvideo.com/p/home/16ed73096e0244d1ba1034d973a020fe", cls: "bc-migu" },
+    "腾讯体育": { label: "腾讯体育", url: "https://sports.qq.com/", cls: "bc-qq" },
+    "爱奇艺体育": { label: "爱奇艺体育", url: "https://sports.iqiyi.com/", cls: "bc-iqiyi" },
+    "Apple TV": { label: "Apple TV", url: "https://tv.apple.com/", cls: "bc-intl" }
+  };
+
+  const NBA_MARQUEE = /Lakers|Warriors|Celtics|Nuggets|Knicks|Spurs|Mavericks|Thunder|Cavaliers|Bucks|Heat|76ers|Suns|Rockets/i;
+  const EPL_BIG6 = /Liverpool|Arsenal|Manchester City|Chelsea|Manchester United|Tottenham/i;
+
+  function getMatchBroadcasts(match, league) {
+    const lid = league?.id || match?.leagueId || "";
+    const intl = Array.isArray(match?.broadcasts) ? match.broadcasts.filter(Boolean) : [];
+    const teamsText = `${match?.home?.name || ""} ${match?.away?.name || ""}`;
+    let names = [];
+
+    if (lid === "cba") {
+      names = ["CCTV5", "CCTV5+", "咪咕视频", "央视频"];
+    } else if (lid === "nba") {
+      const hasNational = intl.some((b) => /\b(ABC|ESPN|TNT)\b/i.test(b));
+      names = (hasNational || NBA_MARQUEE.test(teamsText))
+        ? ["CCTV5", "腾讯体育", "咪咕视频"]
+        : ["腾讯体育", "咪咕视频"];
+    } else if (lid === "eng.1") {
+      names = EPL_BIG6.test(teamsText)
+        ? ["CCTV5", "咪咕视频", "爱奇艺体育"]
+        : ["咪咕视频", "爱奇艺体育"];
+    } else if (lid === "esp.1") {
+      names = ["CCTV5", "咪咕视频", "爱奇艺体育"];
+    } else if (lid === "ita.1") {
+      names = ["CCTV5+", "咪咕视频"];
+    } else if (lid === "ger.1") {
+      names = ["CCTV5", "咪咕视频"];
+    } else if (lid === "fra.1") {
+      names = ["咪咕视频", "央视频"];
+    } else if (["uefa.champions", "uefa.europa", "uefa.europa.conf"].includes(lid)) {
+      names = ["CCTV5", "爱奇艺体育", "咪咕视频"];
+    } else if (lid === "chn.1") {
+      names = ["咪咕视频", "CCTV5+", "央视频"];
+    } else if (lid === "afc.champions") {
+      names = ["CCTV5", "咪咕视频", "爱奇艺体育"];
+    } else if (lid === "usa.1") {
+      names = ["Apple TV", "咪咕视频"];
+    } else if (["wnba", "ncaa"].includes(lid)) {
+      names = ["腾讯体育", "咪咕视频"];
+    } else if (lid === "euroleague") {
+      names = ["咪咕视频", "央视频"];
+    } else {
+      names = ["咪咕视频"];
+    }
+
+    const domestic = names.map((k) => BROADCAST_PLATFORMS[k]).filter(Boolean);
+    return { domestic, intl };
+  }
+
   window.SPORTS_CONFIG = {
     LEAGUES,
     TEAM_ZH_MAP,
+    BROADCAST_PLATFORMS,
     getTeamDisplayName,
-    getLeagueById
+    getLeagueById,
+    getMatchBroadcasts
   };
 })();

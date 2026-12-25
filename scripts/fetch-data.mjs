@@ -116,6 +116,12 @@ function normalizeScoreboard(raw, league) {
         linescores: Array.isArray(side.linescores) ? side.linescores.map((x) => (typeof x?.value === "number" ? x.value : x?.displayValue ?? "")) : []
       };
     };
+    const broadcasts = [];
+    for (const b of comp.broadcasts || []) {
+      for (const n of b.names || []) {
+        if (n && !broadcasts.includes(n)) broadcasts.push(n);
+      }
+    }
     return {
       id: `${league.id}-${ev.id}`,
       leagueId: league.id,
@@ -124,6 +130,7 @@ function normalizeScoreboard(raw, league) {
       status,
       statusText: translateStatusText(status, rawStatus, league.sport),
       venue: comp.venue?.fullName || "",
+      broadcasts,
       home: mapSide(homeRaw),
       away: mapSide(awayRaw)
     };

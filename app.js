@@ -1,5 +1,6 @@
 (function () {
-  const { LEAGUES, getTeamDisplayName, getLeagueById } = window.SPORTS_CONFIG;
+  const { LEAGUES, getTeamDisplayName, getLeagueById, getMatchBroadcasts } = window.SPORTS_CONFIG;
+  const getPlayerZh = (name) => (window.PLAYER_ZH ? window.PLAYER_ZH.getPlayerDisplayName(name) : (name || "未知球员"));
   const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
   const ESPN_V3_BASE = "https://site.api.espn.com/apis/site/v3/sports";
   const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
@@ -234,6 +235,12 @@
           linescores: ls
         };
       };
+      const broadcasts = [];
+      for (const b of comp.broadcasts || []) {
+        for (const n of b.names || []) {
+          if (n && !broadcasts.includes(n)) broadcasts.push(n);
+        }
+      }
       return {
         id: `${league.id}-${ev.id || Math.random().toString(36).slice(2)}`,
         leagueId: league.id,
@@ -242,6 +249,7 @@
         status,
         statusText: translateStatusText(status, rawStatusText, league.sport),
         venue: comp.venue?.fullName || "",
+        broadcasts,
         home: mapSide(homeRaw),
         away: mapSide(awayRaw)
       };
@@ -593,7 +601,9 @@
         if (state.dateFilter && toLocalDateStr(m.startTime) !== state.dateFilter) return false;
         if (q) {
           const league = getLeagueById(m.leagueId);
-          const hay = [m.home.name, getTeamDisplayName(m.home.name), m.home.abbr, m.away.name, getTeamDisplayName(m.away.name), m.away.abbr, m.venue, league.name, league.fullName].join(" ").toLowerCase();
+          const bc = getMatchBroadcasts(m, league);
+          const bcNames = [...bc.domestic.map((d) => d.label), ...bc.intl];
+          const hay = [m.home.name, getTeamDisplayName(m.home.name), m.home.abbr, m.away.name, getTeamDisplayName(m.away.name), m.away.abbr, m.venue, league.name, league.fullName, ...bcNames].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -725,6 +735,13 @@
     const homeRowCls = m.status === "final" ? (m.home.winner ? "is-winner" : m.away.winner ? "is-loser" : "") : "";
     const awayRowCls = m.status === "final" ? (m.away.winner ? "is-winner" : m.home.winner ? "is-loser" : "") : "";
 
+    const league = getLeagueById(m.leagueId);
+    const bc = getMatchBroadcasts(m, league);
+    const bcPillsHtml = [
+      ...bc.domestic.slice(0, 3).map((p) => `<span class="bc-pill ${escapeHtml(p.cls)}">${p.label === "CCTV5" || p.label === "CCTV5+" ? "📺 " : ""}${escapeHtml(p.label)}</span>`),
+      ...bc.intl.slice(0, 1).map((ch) => `<span class="bc-pill bc-intl">${escapeHtml(ch)}</span>`)
+    ].join("");
+
     return `
       <button type="button" class="match-card ${isLive ? "is-live" : ""}" data-match-id="${escapeHtml(m.id)}">
         <div class="match-card-top">
@@ -756,6 +773,7 @@
             <span class="team-score">${escapeHtml(m.away.score)}</span>
           </div>
         </div>
+        ${bcPillsHtml ? `<div class="match-broadcasts">${bcPillsHtml}</div>` : ""}
         <div class="match-card-footer">
           <span class="match-venue">${escapeHtml(m.venue || "待定场馆")}</span>
           <span class="match-detail-hint">球队/球员统计 ›</span>
@@ -998,13 +1016,14 @@
         <tbody>
           ${active.items.map((p) => {
             const teamZh = getTeamDisplayName(p.team);
+            const playerZh = getPlayerZh(p.player);
             return `<tr>
               <td class="col-rank ${p.rank <= 3 ? "zone-top" : ""}">${escapeHtml(p.rank)}</td>
               <td class="col-team">
                 <div class="table-team-cell">
-                  ${renderLogoHtml(p.avatar, p.player.slice(0, 2), p.player)}
+                  ${renderLogoHtml(p.avatar, p.player.slice(0, 2), playerZh)}
                   <div class="player-name-cell">
-                    <span class="table-team-name">${escapeHtml(p.player)}</span>
+                    <span class="table-team-name" title="${escapeHtml(p.player)}">${escapeHtml(playerZh)}</span>
                     <span class="player-sub">${escapeHtml(teamZh)}${p.position ? ` · ${escapeHtml(p.position)}` : ""}${p.games ? ` · ${escapeHtml(p.games)}场` : ""}</span>
                   </div>
                 </div>
@@ -1363,6 +1382,18 @@
         ? `<h4 class="boxscore-title">关键事件时间线</h4><div class="key-events-list">${detail.keyEvents.map((ev) => `<div class="key-event-item"><span class="key-event-min">${escapeHtml(ev.minute)}</span><span>${escapeHtml(ev.text || ev.type)}</span></div>`).join("")}</div>`
         : "";
 
+      const bc = getMatchBroadcasts(match, league);
+      const bcLinksHtml = `
+        <div class="modal-broadcast-box">
+          <div class="modal-broadcast-title">📺 观看渠道 / 播放源</div>
+          <div class="modal-broadcast-links">
+            ${bc.domestic.map((p) => `<a class="bc-link-btn ${escapeHtml(p.cls)}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${p.label === "CCTV5" || p.label === "CCTV5+" ? "📺 " : "▶ "}${escapeHtml(p.label)} ↗</a>`).join("")}
+            ${bc.intl.map((ch) => `<span class="bc-pill bc-intl" style="padding:6px 10px;font-size:0.76rem;">海外转播: ${escapeHtml(ch)}</span>`).join("")}
+          </div>
+          <p class="bc-disclaimer">注：具体场次直播排播以 CCTV5、咪咕、腾讯、爱奇艺等平台赛前最新节目单为准。</p>
+        </div>
+      `;
+
       els.modalBody.innerHTML = `
         <div class="modal-scoreboard">
           <div class="modal-team">${renderLogoHtml(match.home.logo, match.home.abbr, homeZh)}<span class="modal-team-name">${escapeHtml(homeZh)}</span><span class="modal-team-sub">主队${match.home.record ? ` · ${escapeHtml(match.home.record)}` : ""}</span></div>
@@ -1372,6 +1403,7 @@
           </div>
           <div class="modal-team">${renderLogoHtml(match.away.logo, match.away.abbr, awayZh)}<span class="modal-team-name">${escapeHtml(awayZh)}</span><span class="modal-team-sub">客队${match.away.record ? ` · ${escapeHtml(match.away.record)}` : ""}</span></div>
         </div>
+        ${bcLinksHtml}
         ${linescoreHtml}
         ${eventsHtml}
         <div class="modal-meta-list">
@@ -1431,7 +1463,7 @@
                 <tbody>
                   ${g.rows.map((r) => `
                     <tr>
-                      <td>${escapeHtml(r.name)}${r.starter ? '<span class="starter-tag">先发</span>' : ""}</td>
+                      <td title="${escapeHtml(r.name)}">${escapeHtml(getPlayerZh(r.name))}${r.starter ? '<span class="starter-tag">先发</span>' : ""}</td>
                       ${r.values.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}
                     </tr>`).join("")}
                 </tbody>
@@ -1446,7 +1478,7 @@
               <table class="boxscore-table">
                 <thead><tr><th>球员</th><th>号码</th><th>位置</th><th>状态</th></tr></thead>
                 <tbody>
-                  ${r.players.map((p) => `<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.jersey)}</td><td>${escapeHtml(p.position)}</td><td>${p.starter ? '<span class="starter-tag">先发</span>' : "替补"}</td></tr>`).join("")}
+                  ${r.players.map((p) => `<tr><td title="${escapeHtml(p.name)}">${escapeHtml(getPlayerZh(p.name))}</td><td>${escapeHtml(p.jersey)}</td><td>${escapeHtml(p.position)}</td><td>${p.starter ? '<span class="starter-tag">先发</span>' : "替补"}</td></tr>`).join("")}
                 </tbody>
               </table>
             </div>
