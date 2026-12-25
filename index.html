@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>球探视线 · 全球热门足球篮球赛事中心</title>
-  <meta name="description" content="聚合全球 16 大热门足球（英超、西甲、意甲、德甲、法甲、欧冠、欧联杯、中超、沙特联、美职联、英冠）与篮球（NBA、CBA、欧洲篮球、WNBA、NCAA）赛事时间、实时比分、积分榜与战绩榜。" />
+  <meta name="description" content="聚合全球 33 大一级足球与篮球联赛（英超、西甲、意甲、德甲、法甲、欧冠、中超、亚冠、日职联、沙特联、葡超、荷甲、NBA、CBA、欧洲篮球、西篮甲等）赛程比分、积分榜、球队数据与球员数据。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,7 +20,7 @@
         </div>
         <div class="brand-text">
           <h1>球探视线 <span class="brand-en">Global Sports Hub</span></h1>
-          <p class="brand-sub">全球热门足球 &amp; 篮球赛事实时中心</p>
+          <p class="brand-sub">全球 33 大一级足球 &amp; 篮球赛事 · 球队与球员数据中心</p>
         </div>
       </div>
 
@@ -124,27 +124,47 @@
 
       <aside class="panel standings-panel" aria-labelledby="standingsHeading">
         <div class="panel-header standings-header">
-          <h2 id="standingsHeading">积分榜 &amp; 战绩榜</h2>
-          <select id="standingsLeagueSelect" class="league-select" aria-label="选择积分榜联赛"></select>
+          <h2 id="standingsHeading">数据榜单中心</h2>
+          <select id="standingsLeagueSelect" class="league-select" aria-label="选择榜单联赛"></select>
         </div>
 
-        <div id="standingsGroupTabs" class="group-tabs hidden"></div>
-        <div id="standingsZoneLegend" class="zone-legend"></div>
-        <div id="standingsTableWrap" class="standings-table-wrap"></div>
-        <p class="standings-tip">点击任意球队可快速筛选该队赛程与比分</p>
+        <div id="sideModeTabs" class="side-mode-tabs" role="tablist" aria-label="榜单类型切换">
+          <button type="button" class="side-mode-tab active" data-mode="standings" role="tab">积分榜</button>
+          <button type="button" class="side-mode-tab" data-mode="players" role="tab">球员榜</button>
+          <button type="button" class="side-mode-tab" data-mode="teams" role="tab">球队榜</button>
+        </div>
+
+        <div id="standingsView">
+          <div id="standingsGroupTabs" class="group-tabs hidden"></div>
+          <div id="standingsZoneLegend" class="zone-legend"></div>
+          <div id="standingsTableWrap" class="standings-table-wrap"></div>
+          <p class="standings-tip">点击任意球队可查看球队详情与赛季赛程</p>
+        </div>
+
+        <div id="playersView" class="hidden">
+          <div id="playerStatTabs" class="stat-cat-tabs"></div>
+          <div id="playersTableWrap" class="standings-table-wrap"></div>
+          <p class="standings-tip">点击任意比赛卡片也可查看该场完整球员技术统计</p>
+        </div>
+
+        <div id="teamsView" class="hidden">
+          <div id="teamStatTabs" class="stat-cat-tabs"></div>
+          <div id="teamsTableWrap" class="standings-table-wrap"></div>
+          <p class="standings-tip">点击任意球队可查看赛季攻防数据与近期赛程</p>
+        </div>
       </aside>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>数据源：ESPN &amp; 365Scores Public Sports API · 支持 GitHub Actions 每 30 分钟自动同步快照</p>
+      <p>数据源：ESPN &amp; 365Scores Public Sports API · 覆盖全球 33 大一级联赛、球队与球员统计</p>
       <p id="timezoneNote">时间已自动转换为本地时区</p>
     </div>
   </footer>
 
   <div id="matchModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
           <span id="modalLeagueBadge" class="modal-league-badge">联赛</span>
@@ -152,7 +172,25 @@
         </div>
         <button id="modalCloseBtn" type="button" class="icon-btn" aria-label="关闭弹窗">×</button>
       </div>
+      <div id="modalTabs" class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="overview">概览与分节</button>
+        <button type="button" class="modal-tab" data-tab="teamStats">球队统计</button>
+        <button type="button" class="modal-tab" data-tab="playerStats">球员数据</button>
+      </div>
       <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="teamModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <span id="teamModalBadge" class="modal-league-badge">球队档案</span>
+          <h3 id="teamModalTitle" class="modal-title">球队详情</h3>
+        </div>
+        <button id="teamModalCloseBtn" type="button" class="icon-btn" aria-label="关闭弹窗">×</button>
+      </div>
+      <div id="teamModalBody" class="modal-body"></div>
     </div>
   </div>
 
