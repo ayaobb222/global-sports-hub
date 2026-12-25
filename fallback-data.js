@@ -386,6 +386,84 @@ window.FALLBACK_SPORTS_DATA = {
         }
       ]
     },
+    "cba": {
+      "matches": [
+        {
+          "id": "cba-2026122501",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-25T11:35:00Z",
+          "status": "live",
+          "statusText": "第4节 06:15",
+          "venue": "辽宁体育馆",
+          "home": { "id": "cba-lnl", "name": "Liaoning Flying Leopards", "abbr": "LNL", "logo": "", "score": "88", "record": "16-6", "winner": false, "linescores": [27, 29, 32] },
+          "away": { "id": "cba-gdt", "name": "Guangdong Southern Tigers", "abbr": "GDT", "logo": "", "score": "84", "record": "13-9", "winner": false, "linescores": [24, 28, 32] }
+        },
+        {
+          "id": "cba-2026122601",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-26T11:35:00Z",
+          "status": "upcoming",
+          "statusText": "未开始",
+          "venue": "首都体育馆",
+          "home": { "id": "cba-bjd", "name": "Beijing Ducks", "abbr": "BJD", "logo": "", "score": "-", "record": "16-6", "winner": false, "linescores": [] },
+          "away": { "id": "cba-zjl", "name": "Zhejiang Lions", "abbr": "ZJL", "logo": "", "score": "-", "record": "19-3", "winner": false, "linescores": [] }
+        },
+        {
+          "id": "cba-2026122602",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-26T12:00:00Z",
+          "status": "upcoming",
+          "statusText": "未开始",
+          "venue": "乌鲁木齐奥体中心",
+          "home": { "id": "cba-xjt", "name": "Xinjiang Flying Tigers", "abbr": "XJT", "logo": "", "score": "-", "record": "17-5", "winner": false, "linescores": [] },
+          "away": { "id": "cba-sxl", "name": "Shanxi Loongs", "abbr": "SXL", "logo": "", "score": "-", "record": "17-5", "winner": false, "linescores": [] }
+        },
+        {
+          "id": "cba-2026122401",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-24T11:35:00Z",
+          "status": "final",
+          "statusText": "已完赛",
+          "venue": "上海体育馆",
+          "home": { "id": "cba-shs", "name": "Shanghai Sharks", "abbr": "SHS", "logo": "", "score": "114", "record": "11-10", "winner": true, "linescores": [29, 27, 30, 28] },
+          "away": { "id": "cba-zjb", "name": "Zhejiang Golden Bulls", "abbr": "ZJB", "logo": "", "score": "106", "record": "14-8", "winner": false, "linescores": [25, 28, 26, 27] }
+        },
+        {
+          "id": "cba-2026122402",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-24T11:35:00Z",
+          "status": "final",
+          "statusText": "已完赛",
+          "venue": "山东高速篮球馆",
+          "home": { "id": "cba-sdh", "name": "Shandong Heroes", "abbr": "SDH", "logo": "", "score": "103", "record": "15-7", "winner": true, "linescores": [26, 24, 28, 25] },
+          "away": { "id": "cba-qde", "name": "Qingdao Eagles", "abbr": "QDE", "logo": "", "score": "98", "record": "14-8", "winner": false, "linescores": [22, 27, 25, 24] }
+        }
+      ],
+      "standings": [
+        {
+          "groupName": "CBA 常规赛积分榜",
+          "entries": [
+            { "rank": 1, "name": "Zhejiang Lions", "abbr": "ZJL", "logo": "", "wins": 19, "losses": 3, "pct": ".864", "gb": "-", "streak": "W6", "diff": "+11.4" },
+            { "rank": 2, "name": "Shanxi Loongs", "abbr": "SXL", "logo": "", "wins": 17, "losses": 5, "pct": ".773", "gb": "2.0", "streak": "W3", "diff": "+8.2" },
+            { "rank": 3, "name": "Xinjiang Flying Tigers", "abbr": "XJT", "logo": "", "wins": 17, "losses": 5, "pct": ".773", "gb": "2.0", "streak": "W4", "diff": "+7.9" },
+            { "rank": 4, "name": "Liaoning Flying Leopards", "abbr": "LNL", "logo": "", "wins": 16, "losses": 6, "pct": ".727", "gb": "3.0", "streak": "W2", "diff": "+6.8" },
+            { "rank": 5, "name": "Beijing Ducks", "abbr": "BJD", "logo": "", "wins": 16, "losses": 6, "pct": ".727", "gb": "3.0", "streak": "W1", "diff": "+5.5" },
+            { "rank": 6, "name": "Shandong Heroes", "abbr": "SDH", "logo": "", "wins": 15, "losses": 7, "pct": ".682", "gb": "4.0", "streak": "W3", "diff": "+4.9" },
+            { "rank": 7, "name": "Zhejiang Golden Bulls", "abbr": "ZJB", "logo": "", "wins": 14, "losses": 8, "pct": ".636", "gb": "5.0", "streak": "L1", "diff": "+5.1" },
+            { "rank": 8, "name": "Qingdao Eagles", "abbr": "QDE", "logo": "", "wins": 14, "losses": 8, "pct": ".636", "gb": "5.0", "streak": "L1", "diff": "+3.4" },
+            { "rank": 9, "name": "Guangdong Southern Tigers", "abbr": "GDT", "logo": "", "wins": 13, "losses": 9, "pct": ".591", "gb": "6.0", "streak": "W2", "diff": "+4.2" },
+            { "rank": 10, "name": "Beijing Royal Fighters", "abbr": "BRF", "logo": "", "wins": 12, "losses": 10, "pct": ".545", "gb": "7.0", "streak": "W1", "diff": "+1.8" },
+            { "rank": 11, "name": "Shanghai Sharks", "abbr": "SHS", "logo": "", "wins": 11, "losses": 10, "pct": ".524", "gb": "7.5", "streak": "W5", "diff": "+3.6" },
+            { "rank": 12, "name": "Nanjing Monkey Kings", "abbr": "NJMK", "logo": "", "wins": 11, "losses": 11, "pct": ".500", "gb": "8.0", "streak": "L2", "diff": "-0.9" }
+          ]
+        }
+      ]
+    },
     "ncaa": {
       "matches": [
         {

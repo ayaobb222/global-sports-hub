@@ -7,6 +7,7 @@ const DATA_PATH = path.resolve(__dirname, "..", "data", "sports-data.json");
 
 const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
 const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
+const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/3";
 
 const LEAGUES = [
   { id: "eng.1", name: "英超", sport: "soccer", espnPath: "soccer/eng.1" },
@@ -16,6 +17,7 @@ const LEAGUES = [
   { id: "fra.1", name: "法甲", sport: "soccer", espnPath: "soccer/fra.1" },
   { id: "uefa.champions", name: "欧冠", sport: "soccer", espnPath: "soccer/uefa.champions" },
   { id: "nba", name: "NBA", sport: "basketball", espnPath: "basketball/nba" },
+  { id: "cba", name: "CBA", sport: "basketball", provider: "thesportsdb", tsdbLeagueId: "4442" },
   { id: "ncaa", name: "NCAA男篮", sport: "basketball", espnPath: "basketball/mens-college-basketball" }
 ];
 
@@ -214,6 +216,121 @@ function normalizeStandings(raw, league) {
     .filter((g) => g.entries.length > 0);
 }
 
+function normalizeTsdbEvents(rawEvents, league) {
+  const events = Array.isArray(rawEvents) ? rawEvents : [];
+  const seen = new Set();
+  const out = [];
+
+  for (const ev of events) {
+    if (!ev || !ev.idEvent) continue;
+    const uid = `${league.id}-${ev.idEvent}`;
+    if (seen.has(uid)) continue;
+    seen.add(uid);
+
+    const hasHomeScore = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== "";
+    const hasAwayScore = ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== "";
+    const rawStatus = String(ev.strStatus || "").trim();
+    let status = "upcoming";
+    if (/^(FT|AOT|Match Finished|Finished)$/i.test(rawStatus)) {
+      status = "final";
+    } else if (/^(Q[1-4]|HT|OT|Live|In Play|1H|2H)$/i.test(rawStatus)) {
+      status = "live";
+    } else if (hasHomeScore && hasAwayScore && !/NS|Not Started|TBD/i.test(rawStatus)) {
+      status = "final";
+    }
+
+    const hScore = status === "upcoming" ? "-" : String(ev.intHomeScore ?? "0");
+    const aScore = status === "upcoming" ? "-" : String(ev.intAwayScore ?? "0");
+    const hNum = Number(hScore);
+    const aNum = Number(aScore);
+    const datePart = ev.dateEvent || new Date().toISOString().slice(0, 10);
+    const rawTime = String(ev.strTime || "11:35:00").trim();
+    const timePart = /^\d{2}:\d{2}(:\d{2})?$/.test(rawTime)
+      ? (rawTime.length === 5 ? `${rawTime}:00` : rawTime)
+      : "11:35:00";
+    const startTime = ev.strTimestamp
+      ? (ev.strTimestamp.endsWith("Z") ? ev.strTimestamp : `${ev.strTimestamp}Z`)
+      : `${datePart}T${timePart}Z`;
+
+    const abbrFromName = (name) =>
+      String(name || "?")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 3)
+        .map((w) => w[0])
+        .join("")
+        .toUpperCase();
+
+    out.push({
+      id: uid,
+      leagueId: league.id,
+      sport: league.sport,
+      startTime,
+      status,
+      statusText: translateStatusText(status, rawStatus, league.sport),
+      venue: ev.strVenue || "",
+      home: {
+        id: String(ev.idHomeTeam || ""),
+        name: ev.strHomeTeam || "Unknown",
+        abbr: abbrFromName(ev.strHomeTeam),
+        logo: ev.strHomeTeamBadge || "",
+        score: hScore,
+        record: "",
+        winner: status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && hNum > aNum,
+        linescores: []
+      },
+      away: {
+        id: String(ev.idAwayTeam || ""),
+        name: ev.strAwayTeam || "Unknown",
+        abbr: abbrFromName(ev.strAwayTeam),
+        logo: ev.strAwayTeamBadge || "",
+        score: aScore,
+        record: "",
+        winner: status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && aNum > hNum,
+        linescores: []
+      }
+    });
+  }
+  return out;
+}
+
+function normalizeTsdbStandings(rawTable, league) {
+  const table = Array.isArray(rawTable) ? rawTable : [];
+  if (table.length === 0) return [];
+  const entries = table.map((row, idx) => {
+    const wins = Number(row.intWin ?? 0);
+    const losses = Number(row.intLoss ?? 0);
+    const played = Number(row.intPlayed ?? (wins + losses));
+    const pctVal = played > 0 ? (wins / played).toFixed(3).replace(/^0/, "") : ".000";
+    const diffNum = Number(row.intGoalDifference ?? (Number(row.intGoalsFor ?? 0) - Number(row.intGoalsAgainst ?? 0)));
+    const diff = Number.isFinite(diffNum) ? (diffNum > 0 ? `+${diffNum}` : String(diffNum)) : "-";
+    return {
+      rank: Number(row.intRank ?? idx + 1) || idx + 1,
+      name: row.strTeam || "Unknown",
+      abbr: String(row.strTeam || "?").slice(0, 3).toUpperCase(),
+      logo: row.strBadge || "",
+      wins,
+      losses,
+      pct: pctVal,
+      gb: "-",
+      streak: row.strForm || "-",
+      diff
+    };
+  });
+  entries.sort((a, b) => a.rank - b.rank || Number(b.pct) - Number(a.pct));
+  entries.forEach((e, i) => {
+    if (!e.rank || e.rank < 1) e.rank = i + 1;
+  });
+  const leader = entries[0];
+  if (leader) {
+    entries.forEach((e) => {
+      const gb = ((leader.wins - e.wins) + (e.losses - leader.losses)) / 2;
+      e.gb = gb <= 0 ? "-" : gb.toFixed(1);
+    });
+  }
+  return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
+}
+
 async function main() {
   let existing = { updatedAt: new Date().toISOString(), source: "snapshot", leagues: {} };
   try {
@@ -238,6 +355,42 @@ async function main() {
       matches: [...(prevBucket.matches || [])],
       standings: [...(prevBucket.standings || [])]
     };
+
+    if (league.provider === "thesportsdb" && league.tsdbLeagueId) {
+      try {
+        const [nextRaw, pastRaw] = await Promise.allSettled([
+          fetchJson(`${TSDB_BASE}/eventsnextleague.php?id=${league.tsdbLeagueId}`),
+          fetchJson(`${TSDB_BASE}/eventspastleague.php?id=${league.tsdbLeagueId}`)
+        ]);
+        const combined = [
+          ...(nextRaw.status === "fulfilled" && Array.isArray(nextRaw.value?.events) ? nextRaw.value.events : []),
+          ...(pastRaw.status === "fulfilled" && Array.isArray(pastRaw.value?.events) ? pastRaw.value.events : [])
+        ];
+        const matches = normalizeTsdbEvents(combined, league);
+        if (matches.length > 0) {
+          nextBucket.matches = matches;
+          okCount += 1;
+        }
+        console.log(`[thesportsdb scoreboard] ${league.id}: ${matches.length} matches`);
+      } catch (err) {
+        console.warn(`[thesportsdb scoreboard] ${league.id} failed:`, err.message);
+      }
+
+      try {
+        const stRaw = await fetchJson(`${TSDB_BASE}/lookuptable.php?l=${league.tsdbLeagueId}`);
+        const standings = normalizeTsdbStandings(stRaw?.table, league);
+        if (standings.length > 0) {
+          nextBucket.standings = standings;
+          okCount += 1;
+        }
+        console.log(`[thesportsdb standings] ${league.id}: ${standings.length} groups`);
+      } catch (err) {
+        console.warn(`[thesportsdb standings] ${league.id} failed:`, err.message);
+      }
+
+      next.leagues[league.id] = nextBucket;
+      continue;
+    }
 
     try {
       const sbRaw = await fetchJson(`${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?dates=${dateWindow}`);
