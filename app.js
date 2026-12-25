@@ -2,7 +2,7 @@
   const { LEAGUES, getTeamDisplayName, getLeagueById } = window.SPORTS_CONFIG;
   const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
   const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
-  const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/123";
+  const SCORES365_BASE = "https://webws.365scores.com/web";
   const THEME_KEY = "gsh-theme";
 
   const state = {
@@ -471,6 +471,130 @@
     return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
   }
 
+  function format365Date(dateObj) {
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const y = dateObj.getFullYear();
+    return `${d}/${m}/${y}`;
+  }
+
+  function to365DateRange(dateStr = "") {
+    if (dateStr) {
+      const parts = dateStr.split("-");
+      if (parts.length === 3) {
+        const formatted = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        return { start: formatted, end: formatted };
+      }
+    }
+    const now = new Date();
+    const start = new Date(now);
+    start.setDate(now.getDate() - 3);
+    const end = new Date(now);
+    end.setDate(now.getDate() + 6);
+    return { start: format365Date(start), end: format365Date(end) };
+  }
+
+  function build365Logo(comp) {
+    if (!comp || !comp.id) return "";
+    const ver = comp.imageVersion || 1;
+    return `https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v${ver}/Competitors/${comp.id}`;
+  }
+
+  function format365LiveStatus(game, sport) {
+    const base = String(game.shortStatusText || game.statusText || "").trim();
+    const clock = String(game.gameTimeDisplay || "").trim();
+    const combined = clock && !base.includes(clock) ? `${base} ${clock}`.trim() : base;
+    return translateStatusText("live", combined, sport).replace(/\bQ([1-4])\b/gi, "第$1节");
+  }
+
+  function normalize365Games(raw, league) {
+    const games = Array.isArray(raw?.games) ? raw.games : [];
+    const out = [];
+    for (const game of games) {
+      if (!game || !game.id) continue;
+      const sg = Number(game.statusGroup);
+      const status = sg === 3 ? "live" : sg === 4 ? "final" : "upcoming";
+      const homeComp = game.homeCompetitor || {};
+      const awayComp = game.awayCompetitor || {};
+      const hRaw = Number(homeComp.score);
+      const aRaw = Number(awayComp.score);
+      const hScore = status === "upcoming" || !Number.isFinite(hRaw) || hRaw < 0 ? "-" : String(Math.round(hRaw));
+      const aScore = status === "upcoming" || !Number.isFinite(aRaw) || aRaw < 0 ? "-" : String(Math.round(aRaw));
+      const hNum = Number(hScore);
+      const aNum = Number(aScore);
+
+      const mapSide = (comp, scoreStr, isWinner) => ({
+        id: String(comp.id || ""),
+        name: comp.name || "Unknown",
+        abbr: comp.symbolicName || String(comp.name || "?").slice(0, 3).toUpperCase(),
+        logo: build365Logo(comp),
+        score: scoreStr,
+        record: "",
+        winner: isWinner,
+        linescores: []
+      });
+
+      const statusText =
+        status === "live"
+          ? format365LiveStatus(game, league.sport)
+          : status === "final"
+            ? "已完赛"
+            : "未开始";
+
+      out.push({
+        id: `${league.id}-${game.id}`,
+        leagueId: league.id,
+        sport: league.sport,
+        startTime: game.startTime || new Date().toISOString(),
+        status,
+        statusText,
+        venue: game.venue?.name || "",
+        home: mapSide(homeComp, hScore, status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && hNum > aNum),
+        away: mapSide(awayComp, aScore, status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && aNum > hNum)
+      });
+    }
+    return out.sort((a, b) => (new Date(a.startTime).getTime() || 0) - (new Date(b.startTime).getTime() || 0));
+  }
+
+  function normalize365Standings(raw, league) {
+    const rows = Array.isArray(raw?.standings?.[0]?.rows) ? raw.standings[0].rows : [];
+    if (rows.length === 0) return [];
+    const entries = rows.map((row, idx) => {
+      const comp = row.competitor || {};
+      const wins = Number(row.gamesWon ?? 0);
+      const losses = Number(row.gamesLost ?? 0);
+      const played = Number(row.gamePlayed ?? (wins + losses));
+      const pct = row.pct ? String(row.pct) : (played > 0 ? (wins / played).toFixed(3).replace(/^0/, "") : ".000");
+      const strike = Number(row.strike ?? 0);
+      const streak = strike > 0 ? `W${strike}` : strike < 0 ? `L${Math.abs(strike)}` : "-";
+      const ratioNum = Number(row.ratio ?? 0);
+      const diff = Number.isFinite(ratioNum)
+        ? (ratioNum > 0 ? `+${Math.round(ratioNum)}` : String(Math.round(ratioNum)))
+        : "-";
+      return {
+        rank: Number(row.position ?? idx + 1) || idx + 1,
+        name: comp.name || "Unknown",
+        abbr: comp.symbolicName || String(comp.name || "?").slice(0, 3).toUpperCase(),
+        logo: build365Logo(comp),
+        wins,
+        losses,
+        pct,
+        gb: "-",
+        streak,
+        diff
+      };
+    });
+    entries.sort((a, b) => a.rank - b.rank || Number(b.pct) - Number(a.pct));
+    const leader = entries[0];
+    if (leader) {
+      entries.forEach((e) => {
+        const gb = ((leader.wins - e.wins) + (e.losses - leader.losses)) / 2;
+        e.gb = gb <= 0 ? "-" : gb.toFixed(1);
+      });
+    }
+    return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
+  }
+
   function getRollingDateParams(daysBack = 1, daysForward = 3) {
     const out = [];
     const now = new Date();
@@ -495,28 +619,32 @@
           state.data.leagues[league.id] = { matches: [], standings: [] };
         }
 
-        if (league.provider === "thesportsdb" && league.tsdbLeagueId) {
-          const [nextRes, pastRes, tableRes] = await Promise.allSettled([
-            fetchWithTimeout(`${TSDB_BASE}/eventsnextleague.php?id=${league.tsdbLeagueId}`, 5000),
-            fetchWithTimeout(`${TSDB_BASE}/eventspastleague.php?id=${league.tsdbLeagueId}`, 5000),
-            dateStr ? Promise.resolve(null) : fetchWithTimeout(`${TSDB_BASE}/lookuptable.php?l=${league.tsdbLeagueId}`, 5000)
+        if (league.provider === "365scores" && league.scores365Id) {
+          const range = to365DateRange(dateStr);
+          const gamesUrl = `${SCORES365_BASE}/games/allscores/?appTypeId=5&langId=1&timezoneName=Asia/Shanghai&competitions=${league.scores365Id}&startDate=${range.start}&endDate=${range.end}`;
+          const stUrl = `${SCORES365_BASE}/standings/?appTypeId=5&langId=1&competitions=${league.scores365Id}`;
+
+          const [gamesRes, stRes] = await Promise.allSettled([
+            fetchWithTimeout(gamesUrl, 6000),
+            dateStr ? Promise.resolve(null) : fetchWithTimeout(stUrl, 6000)
           ]);
 
-          const combinedEvents = [
-            ...(nextRes.status === "fulfilled" && Array.isArray(nextRes.value?.events) ? nextRes.value.events : []),
-            ...(pastRes.status === "fulfilled" && Array.isArray(pastRes.value?.events) ? pastRes.value.events : [])
-          ];
-          const matches = normalizeTsdbEvents(combinedEvents, league);
-          if (matches.length > 0) {
-            const existing = state.data.leagues[league.id].matches || [];
-            const mergedMap = new Map(existing.map((m) => [m.id, m]));
-            matches.forEach((m) => mergedMap.set(m.id, m));
-            state.data.leagues[league.id].matches = Array.from(mergedMap.values());
-            anySuccess = true;
+          if (gamesRes.status === "fulfilled" && gamesRes.value) {
+            const matches = normalize365Games(gamesRes.value, league);
+            if (matches.length > 0) {
+              if (dateStr) {
+                const mergedMap = new Map((state.data.leagues[league.id].matches || []).map((m) => [m.id, m]));
+                matches.forEach((m) => mergedMap.set(m.id, m));
+                state.data.leagues[league.id].matches = Array.from(mergedMap.values());
+              } else {
+                state.data.leagues[league.id].matches = matches;
+              }
+              anySuccess = true;
+            }
           }
 
-          if (!dateStr && tableRes.status === "fulfilled" && Array.isArray(tableRes.value?.table)) {
-            const standings = normalizeTsdbStandings(tableRes.value.table, league);
+          if (!dateStr && stRes.status === "fulfilled" && stRes.value) {
+            const standings = normalize365Standings(stRes.value, league);
             if (standings.length > 0) {
               state.data.leagues[league.id].standings = standings;
               anySuccess = true;

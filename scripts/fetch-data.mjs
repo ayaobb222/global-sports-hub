@@ -7,10 +7,7 @@ const DATA_PATH = path.resolve(__dirname, "..", "data", "sports-data.json");
 
 const ESPN_SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
 const ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports";
-const TSDB_BASES = [
-  "https://www.thesportsdb.com/api/v1/json/123",
-  "https://www.thesportsdb.com/api/v1/json/3"
-];
+const SCORES365_BASE = "https://webws.365scores.com/web";
 
 const LEAGUES = [
   { id: "eng.1", name: "英超", sport: "soccer", espnPath: "soccer/eng.1" },
@@ -25,8 +22,8 @@ const LEAGUES = [
   { id: "usa.1", name: "美职联", sport: "soccer", espnPath: "soccer/usa.1" },
   { id: "eng.2", name: "英冠", sport: "soccer", espnPath: "soccer/eng.2" },
   { id: "nba", name: "NBA", sport: "basketball", espnPath: "basketball/nba" },
-  { id: "cba", name: "CBA", sport: "basketball", provider: "thesportsdb", tsdbLeagueId: "4442" },
-  { id: "euroleague", name: "欧洲篮球", sport: "basketball", provider: "thesportsdb", tsdbLeagueId: "4546" },
+  { id: "cba", name: "CBA", sport: "basketball", provider: "365scores", scores365Id: "5911" },
+  { id: "euroleague", name: "欧洲篮球", sport: "basketball", provider: "365scores", scores365Id: "569" },
   { id: "wnba", name: "WNBA", sport: "basketball", espnPath: "basketball/wnba" },
   { id: "ncaa", name: "NCAA男篮", sport: "basketball", espnPath: "basketball/mens-college-basketball" }
 ];
@@ -355,6 +352,119 @@ function normalizeTsdbStandings(rawTable, league) {
   return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
 }
 
+function format365Date(d) {
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const y = d.getUTCFullYear();
+  return `${day}/${m}/${y}`;
+}
+
+function get365DateRange(daysBack = 3, daysForward = 6) {
+  const now = new Date();
+  const start = new Date(now);
+  start.setUTCDate(now.getUTCDate() - daysBack);
+  const end = new Date(now);
+  end.setUTCDate(now.getUTCDate() + daysForward);
+  return { start: format365Date(start), end: format365Date(end) };
+}
+
+function build365Logo(comp) {
+  if (!comp || !comp.id) return "";
+  const ver = comp.imageVersion || 1;
+  return `https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v${ver}/Competitors/${comp.id}`;
+}
+
+function normalize365Games(raw, league) {
+  const games = Array.isArray(raw?.games) ? raw.games : [];
+  const out = [];
+  for (const game of games) {
+    if (!game || !game.id) continue;
+    const sg = Number(game.statusGroup);
+    const status = sg === 3 ? "live" : sg === 4 ? "final" : "upcoming";
+    const homeComp = game.homeCompetitor || {};
+    const awayComp = game.awayCompetitor || {};
+    const hRaw = Number(homeComp.score);
+    const aRaw = Number(awayComp.score);
+    const hScore = status === "upcoming" || !Number.isFinite(hRaw) || hRaw < 0 ? "-" : String(Math.round(hRaw));
+    const aScore = status === "upcoming" || !Number.isFinite(aRaw) || aRaw < 0 ? "-" : String(Math.round(aRaw));
+    const hNum = Number(hScore);
+    const aNum = Number(aScore);
+
+    const mapSide = (comp, scoreStr, isWinner) => ({
+      id: String(comp.id || ""),
+      name: comp.name || "Unknown",
+      abbr: comp.symbolicName || String(comp.name || "?").slice(0, 3).toUpperCase(),
+      logo: build365Logo(comp),
+      score: scoreStr,
+      record: "",
+      winner: isWinner,
+      linescores: []
+    });
+
+    const baseStatus = String(game.shortStatusText || game.statusText || "").trim();
+    const clock = String(game.gameTimeDisplay || "").trim();
+    const combined = clock && !baseStatus.includes(clock) ? `${baseStatus} ${clock}`.trim() : baseStatus;
+    const statusText =
+      status === "live"
+        ? translateStatusText("live", combined, league.sport).replace(/\bQ([1-4])\b/gi, "第$1节")
+        : status === "final"
+          ? "已完赛"
+          : "未开始";
+
+    out.push({
+      id: `${league.id}-${game.id}`,
+      leagueId: league.id,
+      sport: league.sport,
+      startTime: game.startTime || new Date().toISOString(),
+      status,
+      statusText,
+      venue: game.venue?.name || "",
+      home: mapSide(homeComp, hScore, status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && hNum > aNum),
+      away: mapSide(awayComp, aScore, status === "final" && Number.isFinite(hNum) && Number.isFinite(aNum) && aNum > hNum)
+    });
+  }
+  return out.sort((a, b) => (new Date(a.startTime).getTime() || 0) - (new Date(b.startTime).getTime() || 0));
+}
+
+function normalize365Standings(raw, league) {
+  const rows = Array.isArray(raw?.standings?.[0]?.rows) ? raw.standings[0].rows : [];
+  if (rows.length === 0) return [];
+  const entries = rows.map((row, idx) => {
+    const comp = row.competitor || {};
+    const wins = Number(row.gamesWon ?? 0);
+    const losses = Number(row.gamesLost ?? 0);
+    const played = Number(row.gamePlayed ?? (wins + losses));
+    const pct = row.pct ? String(row.pct) : (played > 0 ? (wins / played).toFixed(3).replace(/^0/, "") : ".000");
+    const strike = Number(row.strike ?? 0);
+    const streak = strike > 0 ? `W${strike}` : strike < 0 ? `L${Math.abs(strike)}` : "-";
+    const ratioNum = Number(row.ratio ?? 0);
+    const diff = Number.isFinite(ratioNum)
+      ? (ratioNum > 0 ? `+${Math.round(ratioNum)}` : String(Math.round(ratioNum)))
+      : "-";
+    return {
+      rank: Number(row.position ?? idx + 1) || idx + 1,
+      name: comp.name || "Unknown",
+      abbr: comp.symbolicName || String(comp.name || "?").slice(0, 3).toUpperCase(),
+      logo: build365Logo(comp),
+      wins,
+      losses,
+      pct,
+      gb: "-",
+      streak,
+      diff
+    };
+  });
+  entries.sort((a, b) => a.rank - b.rank || Number(b.pct) - Number(a.pct));
+  const leader = entries[0];
+  if (leader) {
+    entries.forEach((e) => {
+      const gb = ((leader.wins - e.wins) + (e.losses - leader.losses)) / 2;
+      e.gb = gb <= 0 ? "-" : gb.toFixed(1);
+    });
+  }
+  return [{ groupName: `${league.name} 常规赛积分榜`, entries }];
+}
+
 async function fetchEspnMultiDay(league, dateList) {
   const urls = [
     `${ESPN_SITE_BASE}/${league.espnPath}/scoreboard?limit=100`,
@@ -407,36 +517,34 @@ async function main() {
       standings: [...(prevBucket.standings || [])]
     };
 
-    if (league.provider === "thesportsdb" && league.tsdbLeagueId) {
+    if (league.provider === "365scores" && league.scores365Id) {
+      const range = get365DateRange(3, 6);
       try {
-        const [nextRaw, pastRaw] = await Promise.allSettled([
-          fetchTsdbJson(`eventsnextleague.php?id=${league.tsdbLeagueId}`),
-          fetchTsdbJson(`eventspastleague.php?id=${league.tsdbLeagueId}`)
-        ]);
-        const combined = [
-          ...(nextRaw.status === "fulfilled" && Array.isArray(nextRaw.value?.events) ? nextRaw.value.events : []),
-          ...(pastRaw.status === "fulfilled" && Array.isArray(pastRaw.value?.events) ? pastRaw.value.events : [])
-        ];
-        const matches = normalizeTsdbEvents(combined, league);
+        const gRaw = await fetchJson(
+          `${SCORES365_BASE}/games/allscores/?appTypeId=5&langId=1&timezoneName=Asia/Shanghai&competitions=${league.scores365Id}&startDate=${range.start}&endDate=${range.end}`
+        );
+        const matches = normalize365Games(gRaw, league);
         if (matches.length > 0) {
           nextBucket.matches = matches;
           okCount += 1;
         }
-        console.log(`[thesportsdb scoreboard] ${league.id}: ${matches.length} matches`);
+        console.log(`[365scores games] ${league.id}: ${matches.length} matches`);
       } catch (err) {
-        console.warn(`[thesportsdb scoreboard] ${league.id} failed:`, err.message);
+        console.warn(`[365scores games] ${league.id} failed:`, err.message);
       }
 
       try {
-        const stRaw = await fetchTsdbJson(`lookuptable.php?l=${league.tsdbLeagueId}`);
-        const standings = normalizeTsdbStandings(stRaw?.table, league);
+        const stRaw = await fetchJson(
+          `${SCORES365_BASE}/standings/?appTypeId=5&langId=1&competitions=${league.scores365Id}`
+        );
+        const standings = normalize365Standings(stRaw, league);
         if (standings.length > 0) {
           nextBucket.standings = standings;
           okCount += 1;
         }
-        console.log(`[thesportsdb standings] ${league.id}: ${standings.length} groups`);
+        console.log(`[365scores standings] ${league.id}: ${standings.length} groups`);
       } catch (err) {
-        console.warn(`[thesportsdb standings] ${league.id} failed:`, err.message);
+        console.warn(`[365scores standings] ${league.id} failed:`, err.message);
       }
 
       next.leagues[league.id] = nextBucket;
