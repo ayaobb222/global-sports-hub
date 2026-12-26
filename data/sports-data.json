@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:31:52.698Z",
+  "updatedAt": "2026-12-26T05:27:05.543Z",
   "source": "live",
   "leagues": {
     "eng.1": {
@@ -15912,64 +15912,6 @@
     "cba": {
       "matches": [
         {
-          "id": "cba-4863428",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-22T19:35:00+08:00",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "",
-          "home": {
-            "id": "14007",
-            "name": "Beijing Ducks",
-            "abbr": "BEI",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/14007",
-            "score": "98",
-            "record": "",
-            "winner": true,
-            "linescores": []
-          },
-          "away": {
-            "id": "17565",
-            "name": "Jiangsu Dragons",
-            "abbr": "JIA",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17565",
-            "score": "86",
-            "record": "",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "cba-4863429",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-22T19:35:00+08:00",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "",
-          "home": {
-            "id": "17573",
-            "name": "Jilin Northeast Tigers",
-            "abbr": "JIL",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17573",
-            "score": "85",
-            "record": "",
-            "winner": true,
-            "linescores": []
-          },
-          "away": {
-            "id": "17567",
-            "name": "Shandong Golden Stars",
-            "abbr": "SHA",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17567",
-            "score": "80",
-            "record": "",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
           "id": "cba-4863430",
           "leagueId": "cba",
           "sport": "basketball",
@@ -20900,35 +20842,6 @@
     "nbl": {
       "matches": [
         {
-          "id": "nbl-4761803",
-          "leagueId": "nbl",
-          "sport": "basketball",
-          "startTime": "2026-12-22T14:30:00+08:00",
-          "status": "final",
-          "statusText": "已完赛",
-          "venue": "",
-          "home": {
-            "id": "12003",
-            "name": "New Zealand Breakers",
-            "abbr": "NEW",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/12003",
-            "score": "98",
-            "record": "",
-            "winner": true,
-            "linescores": []
-          },
-          "away": {
-            "id": "30779",
-            "name": "Brisbane Bullets",
-            "abbr": "BRI",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/30779",
-            "score": "86",
-            "record": "",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
           "id": "nbl-4761804",
           "leagueId": "nbl",
           "sport": "basketball",
@@ -21212,6 +21125,35 @@
             "name": "New Zealand Breakers",
             "abbr": "NEW",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/12003",
+            "score": "-",
+            "record": "",
+            "winner": false,
+            "linescores": []
+          }
+        },
+        {
+          "id": "nbl-4761814",
+          "leagueId": "nbl",
+          "sport": "basketball",
+          "startTime": "2027-01-01T16:30:00+08:00",
+          "status": "upcoming",
+          "statusText": "未开始",
+          "venue": "",
+          "home": {
+            "id": "69016",
+            "name": "Tasmania Jackjumpers",
+            "abbr": "TAS",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/69016",
+            "score": "-",
+            "record": "",
+            "winner": false,
+            "linescores": []
+          },
+          "away": {
+            "id": "12004",
+            "name": "Perth Wildcats",
+            "abbr": "PER",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/12004",
             "score": "-",
             "record": "",
             "winner": false,
