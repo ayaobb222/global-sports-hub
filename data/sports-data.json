@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T05:27:05.543Z",
+  "updatedAt": "2026-12-26T11:54:07.699Z",
   "source": "live",
   "leagues": {
     "eng.1": {
@@ -16351,15 +16351,15 @@
           "leagueId": "cba",
           "sport": "basketball",
           "startTime": "2026-12-26T19:35:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "live",
+          "statusText": "第1节 03:09",
           "venue": "",
           "home": {
             "id": "14007",
             "name": "Beijing Ducks",
             "abbr": "BEI",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/14007",
-            "score": "-",
+            "score": "19",
             "record": "",
             "winner": false,
             "linescores": []
@@ -16369,7 +16369,7 @@
             "name": "Guangdong Southern Tigers",
             "abbr": "GUA",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17557",
-            "score": "-",
+            "score": "20",
             "record": "",
             "winner": false,
             "linescores": []
@@ -16380,15 +16380,15 @@
           "leagueId": "cba",
           "sport": "basketball",
           "startTime": "2026-12-26T19:35:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "live",
+          "statusText": "第1节 02:34",
           "venue": "",
           "home": {
             "id": "17562",
             "name": "Shanxi Brave Dragons",
             "abbr": "SHA",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17562",
-            "score": "-",
+            "score": "14",
             "record": "",
             "winner": false,
             "linescores": []
@@ -16398,7 +16398,7 @@
             "name": "Qingdao Eagles",
             "abbr": "QIN",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17569",
-            "score": "-",
+            "score": "21",
             "record": "",
             "winner": false,
             "linescores": []
@@ -16409,15 +16409,15 @@
           "leagueId": "cba",
           "sport": "basketball",
           "startTime": "2026-12-26T19:35:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "live",
+          "statusText": "第1节 00:28",
           "venue": "",
           "home": {
             "id": "17573",
             "name": "Jilin Northeast Tigers",
             "abbr": "JIL",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17573",
-            "score": "-",
+            "score": "18",
             "record": "",
             "winner": false,
             "linescores": []
@@ -16427,6 +16427,35 @@
             "name": "Beijing Royal Fighters",
             "abbr": "BEI",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/22817",
+            "score": "27",
+            "record": "",
+            "winner": false,
+            "linescores": []
+          }
+        },
+        {
+          "id": "cba-4863448",
+          "leagueId": "cba",
+          "sport": "basketball",
+          "startTime": "2026-12-27T19:35:00+08:00",
+          "status": "upcoming",
+          "statusText": "未开始",
+          "venue": "",
+          "home": {
+            "id": "17564",
+            "name": "Shanghai Sharks",
+            "abbr": "SHA",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17564",
+            "score": "-",
+            "record": "",
+            "winner": false,
+            "linescores": []
+          },
+          "away": {
+            "id": "17568",
+            "name": "Xinjiang Flying Tigers",
+            "abbr": "XIN",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17568",
             "score": "-",
             "record": "",
             "winner": false,
@@ -16485,35 +16514,6 @@
             "name": "Nanjing Monkey King",
             "abbr": "NAN",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/23026",
-            "score": "-",
-            "record": "",
-            "winner": false,
-            "linescores": []
-          }
-        },
-        {
-          "id": "cba-4863448",
-          "leagueId": "cba",
-          "sport": "basketball",
-          "startTime": "2026-12-27T20:35:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
-          "venue": "",
-          "home": {
-            "id": "17564",
-            "name": "Shanghai Sharks",
-            "abbr": "SHA",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17564",
-            "score": "-",
-            "record": "",
-            "winner": false,
-            "linescores": []
-          },
-          "away": {
-            "id": "17568",
-            "name": "Xinjiang Flying Tigers",
-            "abbr": "XIN",
-            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17568",
             "score": "-",
             "record": "",
             "winner": false,
@@ -17024,11 +17024,11 @@
               "abbr": "BEI",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/14007",
               "wins": 16,
-              "losses": 1,
-              "pct": ".941",
+              "losses": 2,
+              "pct": ".889",
               "gb": "-",
-              "streak": "W7",
-              "diff": "+280"
+              "streak": "L1",
+              "diff": "+279"
             },
             {
               "rank": 2,
@@ -17038,7 +17038,7 @@
               "wins": 15,
               "losses": 3,
               "pct": ".833",
-              "gb": "1.5",
+              "gb": "1.0",
               "streak": "W10",
               "diff": "+181"
             },
@@ -17050,7 +17050,7 @@
               "wins": 14,
               "losses": 4,
               "pct": ".778",
-              "gb": "2.5",
+              "gb": "2.0",
               "streak": "L1",
               "diff": "+147"
             },
@@ -17062,33 +17062,33 @@
               "wins": 13,
               "losses": 5,
               "pct": ".722",
-              "gb": "3.5",
+              "gb": "3.0",
               "streak": "W6",
               "diff": "+17"
             },
             {
               "rank": 5,
+              "name": "Beijing Royal Fighters",
+              "abbr": "BEI",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/22817",
+              "wins": 12,
+              "losses": 6,
+              "pct": ".667",
+              "gb": "4.0",
+              "streak": "W1",
+              "diff": "+199"
+            },
+            {
+              "rank": 6,
               "name": "Shanxi Brave Dragons",
               "abbr": "SHA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17562",
               "wins": 12,
-              "losses": 5,
-              "pct": ".706",
-              "gb": "4.0",
-              "streak": "W1",
-              "diff": "+112"
-            },
-            {
-              "rank": 6,
-              "name": "Beijing Royal Fighters",
-              "abbr": "BEI",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/22817",
-              "wins": 11,
               "losses": 6,
-              "pct": ".647",
-              "gb": "5.0",
-              "streak": "L3",
-              "diff": "+190"
+              "pct": ".667",
+              "gb": "4.0",
+              "streak": "L1",
+              "diff": "+105"
             },
             {
               "rank": 7,
@@ -17098,45 +17098,45 @@
               "wins": 11,
               "losses": 7,
               "pct": ".611",
-              "gb": "5.5",
+              "gb": "5.0",
               "streak": "W2",
               "diff": "+65"
             },
             {
               "rank": 8,
+              "name": "Qingdao Eagles",
+              "abbr": "QIN",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17569",
+              "wins": 10,
+              "losses": 8,
+              "pct": ".556",
+              "gb": "6.0",
+              "streak": "W5",
+              "diff": "+97"
+            },
+            {
+              "rank": 9,
               "name": "Shandong Golden Stars",
               "abbr": "SHA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17567",
               "wins": 10,
               "losses": 8,
               "pct": ".556",
-              "gb": "6.5",
+              "gb": "6.0",
               "streak": "W1",
               "diff": "+29"
-            },
-            {
-              "rank": 9,
-              "name": "Qingdao Eagles",
-              "abbr": "QIN",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17569",
-              "wins": 9,
-              "losses": 8,
-              "pct": ".529",
-              "gb": "7.0",
-              "streak": "W4",
-              "diff": "+90"
             },
             {
               "rank": 10,
               "name": "Guangdong Southern Tigers",
               "abbr": "GUA",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17557",
-              "wins": 9,
+              "wins": 10,
               "losses": 8,
-              "pct": ".529",
-              "gb": "7.0",
-              "streak": "L1",
-              "diff": "+24"
+              "pct": ".556",
+              "gb": "6.0",
+              "streak": "W1",
+              "diff": "+25"
             },
             {
               "rank": 11,
@@ -17146,7 +17146,7 @@
               "wins": 8,
               "losses": 10,
               "pct": ".444",
-              "gb": "8.5",
+              "gb": "8.0",
               "streak": "W1",
               "diff": "-19"
             },
@@ -17158,7 +17158,7 @@
               "wins": 8,
               "losses": 10,
               "pct": ".444",
-              "gb": "8.5",
+              "gb": "8.0",
               "streak": "L1",
               "diff": "-129"
             },
@@ -17168,11 +17168,11 @@
               "abbr": "JIL",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/17573",
               "wins": 7,
-              "losses": 10,
-              "pct": ".412",
+              "losses": 11,
+              "pct": ".389",
               "gb": "9.0",
-              "streak": "W2",
-              "diff": "-29"
+              "streak": "L1",
+              "diff": "-38"
             },
             {
               "rank": 14,
@@ -17182,7 +17182,7 @@
               "wins": 7,
               "losses": 11,
               "pct": ".389",
-              "gb": "9.5",
+              "gb": "9.0",
               "streak": "L1",
               "diff": "-46"
             },
@@ -17194,7 +17194,7 @@
               "wins": 7,
               "losses": 11,
               "pct": ".389",
-              "gb": "9.5",
+              "gb": "9.0",
               "streak": "L2",
               "diff": "-88"
             },
@@ -17206,7 +17206,7 @@
               "wins": 6,
               "losses": 12,
               "pct": ".333",
-              "gb": "10.5",
+              "gb": "10.0",
               "streak": "L3",
               "diff": "-71"
             },
@@ -17218,7 +17218,7 @@
               "wins": 5,
               "losses": 13,
               "pct": ".278",
-              "gb": "11.5",
+              "gb": "11.0",
               "streak": "L4",
               "diff": "-65"
             },
@@ -17230,7 +17230,7 @@
               "wins": 4,
               "losses": 14,
               "pct": ".222",
-              "gb": "12.5",
+              "gb": "12.0",
               "streak": "L4",
               "diff": "-152"
             },
@@ -17242,7 +17242,7 @@
               "wins": 3,
               "losses": 15,
               "pct": ".167",
-              "gb": "13.5",
+              "gb": "13.0",
               "streak": "W1",
               "diff": "-275"
             },
@@ -17254,7 +17254,7 @@
               "wins": 2,
               "losses": 16,
               "pct": ".111",
-              "gb": "14.5",
+              "gb": "14.0",
               "streak": "W1",
               "diff": "-260"
             }
@@ -20933,15 +20933,15 @@
           "leagueId": "nbl",
           "sport": "basketball",
           "startTime": "2026-12-26T16:30:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "final",
+          "statusText": "已完赛",
           "venue": "",
           "home": {
             "id": "69016",
             "name": "Tasmania Jackjumpers",
             "abbr": "TAS",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/69016",
-            "score": "-",
+            "score": "92",
             "record": "",
             "winner": false,
             "linescores": []
@@ -20951,9 +20951,9 @@
             "name": "South East Melbourne",
             "abbr": "SOU",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/56884",
-            "score": "-",
+            "score": "98",
             "record": "",
-            "winner": false,
+            "winner": true,
             "linescores": []
           }
         },
@@ -21191,18 +21191,6 @@
             },
             {
               "rank": 3,
-              "name": "Tasmania Jackjumpers",
-              "abbr": "TAS",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/69016",
-              "wins": 11,
-              "losses": 7,
-              "pct": ".611",
-              "gb": "0.5",
-              "streak": "L3",
-              "diff": "+39"
-            },
-            {
-              "rank": 4,
               "name": "Cairns Taipans",
               "abbr": "CAI",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/14026",
@@ -21212,6 +21200,18 @@
               "gb": "0.5",
               "streak": "W2",
               "diff": "-54"
+            },
+            {
+              "rank": 4,
+              "name": "Tasmania Jackjumpers",
+              "abbr": "TAS",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/69016",
+              "wins": 11,
+              "losses": 8,
+              "pct": ".579",
+              "gb": "1.0",
+              "streak": "L4",
+              "diff": "+33"
             },
             {
               "rank": 5,
@@ -21263,6 +21263,18 @@
             },
             {
               "rank": 9,
+              "name": "South East Melbourne",
+              "abbr": "SOU",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/56884",
+              "wins": 7,
+              "losses": 13,
+              "pct": ".350",
+              "gb": "5.5",
+              "streak": "W1",
+              "diff": "-19"
+            },
+            {
+              "rank": 10,
               "name": "New Zealand Breakers",
               "abbr": "NEW",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/12003",
@@ -21272,18 +21284,6 @@
               "gb": "6.0",
               "streak": "W1",
               "diff": "-21"
-            },
-            {
-              "rank": 10,
-              "name": "South East Melbourne",
-              "abbr": "SOU",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/56884",
-              "wins": 6,
-              "losses": 13,
-              "pct": ".316",
-              "gb": "6.0",
-              "streak": "L2",
-              "diff": "-25"
             }
           ]
         }
@@ -21384,15 +21384,15 @@
           "leagueId": "vtb",
           "sport": "basketball",
           "startTime": "2026-12-26T17:30:00+08:00",
-          "status": "upcoming",
-          "statusText": "未开始",
+          "status": "final",
+          "statusText": "已完赛",
           "venue": "",
           "home": {
             "id": "69008",
             "name": "Dynamo Vladivostok",
             "abbr": "DYN",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v4/Competitors/69008",
-            "score": "-",
+            "score": "72",
             "record": "",
             "winner": false,
             "linescores": []
@@ -21402,9 +21402,9 @@
             "name": "Enisey Krasnoyarsk",
             "abbr": "ENI",
             "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/1101",
-            "score": "-",
+            "score": "83",
             "record": "",
-            "winner": false,
+            "winner": true,
             "linescores": []
           }
         },
@@ -21532,14 +21532,26 @@
               "abbr": "DYN",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v4/Competitors/69008",
               "wins": 4,
-              "losses": 10,
-              "pct": ".286",
-              "gb": "10.0",
-              "streak": "L2",
-              "diff": "-131"
+              "losses": 11,
+              "pct": ".267",
+              "gb": "10.5",
+              "streak": "L3",
+              "diff": "-142"
             },
             {
               "rank": 9,
+              "name": "Enisey Krasnoyarsk",
+              "abbr": "ENI",
+              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/1101",
+              "wins": 4,
+              "losses": 12,
+              "pct": ".250",
+              "gb": "11.0",
+              "streak": "W1",
+              "diff": "-65"
+            },
+            {
+              "rank": 10,
               "name": "Saratov Avtodor",
               "abbr": "SAR",
               "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/18341",
@@ -21549,18 +21561,6 @@
               "gb": "11.0",
               "streak": "L3",
               "diff": "-244"
-            },
-            {
-              "rank": 10,
-              "name": "Enisey Krasnoyarsk",
-              "abbr": "ENI",
-              "logo": "https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v1/Competitors/1101",
-              "wins": 3,
-              "losses": 12,
-              "pct": ".200",
-              "gb": "11.5",
-              "streak": "L1",
-              "diff": "-76"
             },
             {
               "rank": 11,
